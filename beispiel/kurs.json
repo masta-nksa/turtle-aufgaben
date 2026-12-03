@@ -2,78 +2,6 @@
  "format": 1,
  "titel": "Programmieren mit der Turtle",
  "untertitel": "Python mit der Turtle: vom ersten Strich bis zum eigenen Spiel, in 10 bis 12 Doppelstunden. Ihre Programme und Ihr Fortschritt bleiben nur in diesem Browser.",
- "konzepte": [
-  {
-   "id": "befehle",
-   "titel": "Befehle",
-   "text": "Mit Befehlen sagen Sie der Turtle, was sie tun soll. Sie startet in der Mitte bei (0, 0), schaut nach rechts, und der Stift ist unten.\n\n## Bewegen\n\n```\nforward(100)     # 100 Schritte vorwärts\nbackward(50)     # 50 Schritte rückwärts (kurz: back)\n```\n\n## Drehen (in Grad)\n\n```\nleft(90)         # Vierteldrehung nach links\nright(45)        # Achteldrehung nach rechts\nsetheading(90)   # nach oben schauen, egal wohin sie vorher schaute\n```\n\nsetheading: 0 = rechts, 90 = oben, 180 = links, 270 = unten.\n\n## Koordinaten\n\nJeder Punkt im Feld hat eine x- und eine y-Koordinate. Die Mitte ist (0, 0), das Feld reicht von −250 bis 250. Schalten Sie «Koordinatensystem einblenden» ein; über dem Feld zeigt ein Schild die Koordinaten beim Zeiger.\n\n```\ngoto(100, 50)    # direkt zum Punkt (100, 50)\nsetx(-80)        # nur x ändern\nsety(120)        # nur y ändern\n```\n\n## Stift\n\n```\npenup()          # Stift hoch: bewegen ohne Spur\npendown()        # Stift wieder unten\npensize(5)       # Strichdicke 5\n```\n\nEinstellungen wie pensize gelten, bis Sie sie wieder ändern.\n\n## Kreise und Punkte\n\n```\ncircle(50)       # Kreis mit Radius 50, die Mitte liegt links der Turtle\ncircle(-50)      # Kreis in die andere Richtung\ncircle(50, 180)  # nur ein Halbkreis\ncircle(50, 360, 5)  # Fünfeck statt Kreis\ndot(20)          # gefüllter Punkt mit Durchmesser 20, auch bei Stift oben\n```\n\n## Sonstiges\n\n```\nspeed(0)         # sofort zeichnen (1 = langsam … 10 = schnell)\nshape(\"turtle\")  # Form: \"arrow\", \"turtle\", \"circle\", \"square\", \"triangle\", \"classic\"\nhideturtle()     # Turtle ausblenden\nclear()          # Zeichnung löschen\n```"
-  },
-  {
-   "id": "farben",
-   "titel": "Farben",
-   "text": "```\ncolor(\"red\")         # Stift- und Füllfarbe\npencolor(\"blue\")     # nur der Stift\nfillcolor(\"yellow\")  # nur die Füllung\nbgcolor(\"black\")     # Hintergrund\n```\n\nÜbliche Farbnamen: \"black\", \"white\", \"gray\", \"red\", \"orange\", \"yellow\", \"green\", \"blue\", \"purple\", \"pink\", \"brown\", \"cyan\", \"gold\", \"violet\".\n\n## Mehr Farben: Rot, Grün, Blau\n\nJede Farbe ist eine Mischung aus Rot, Grün und Blau, je von 0 (nichts) bis 255 (ganz).\n\n```\ncolor(0, 255, 127)   # kein Rot, viel Grün, mittel Blau\ncolor(\"#00FF7F\")     # dasselbe als Hex-Code: 00 Rot, FF Grün, 7F Blau\n```\n\nEine vierte Zahl von 0 bis 1 macht die Farbe durchsichtig:\n\n```\ncolor(0, 255, 127, 0.4)   # 40 % deckend\n```\n\n## Flächen füllen\n\n```\nfillcolor(\"blue\")\nbegin_fill()\nfor i in range(3):\n    forward(50)\n    left(120)\nend_fill()\n```\n\nAlles zwischen begin_fill() und end_fill() wird zu einer Fläche. Die Form sollte geschlossen sein."
-  },
-  {
-   "id": "zufall",
-   "titel": "Zufall",
-   "text": "Zufallszahlen liefert das Modul random. Holen Sie die Befehle am Anfang des Programms:\n\n```\nfrom random import *\n```\n\n```\nrandint(1, 6)          # ganze Zahl von 1 bis und mit 6\nrandrange(0, 100, 10)  # 0, 10, 20 … 90\nrandom()               # Kommazahl zwischen 0 und 1\nchoice([\"rot\", \"blau\"])  # ein zufälliges Element einer Liste\n```\n\n## Zufällige Farben\n\n```\ncolor(randint(0, 255), randint(0, 255), randint(0, 255))\ncolor(randint(200, 255), randint(200, 255), 0)   # nur helle Gelbtöne\n```\n\n## Zufällige Orte\n\n```\npenup()\ngoto(randint(-200, 200), randint(-200, 200))\npendown()\n```\n\nZufallszahlen im Computer sind nicht wirklich zufällig: Sie werden nach Regeln berechnet, wirken aber zufällig."
-  },
-  {
-   "id": "schleifen",
-   "titel": "Schleifen",
-   "text": "Eine Schleife wiederholt Befehle. Was wiederholt wird, steht eingerückt (4 Leerzeichen, Tab-Taste) unter der Zeile mit dem Doppelpunkt.\n\n```\nfor i in range(4):\n    forward(100)\n    left(90)\nprint(\"fertig\")      # nicht eingerückt: erst nach der Schleife\n```\n\n## Die Schleifenvariable\n\ni zählt mit: range(5) liefert 0, 1, 2, 3, 4, also 5 Durchläufe. Der Endwert selbst ist nicht dabei.\n\n```\nfor i in range(5):\n    forward(20 + 10 * i)   # 20, 30, 40, 50, 60\n    left(90)\n```\n\n```\nfor laenge in range(30, 80, 10):   # Start, Ende (ohne), Schritt: 30, 40, 50, 60, 70\n    forward(laenge)\n```\n\n## Vielecke\n\nWer ein Vieleck zeichnet, dreht sich insgesamt einmal ganz herum. Bei n Ecken ist jede Drehung 360 / n Grad.\n\n```\nn = 6\nfor i in range(n):\n    forward(80)\n    left(360 / n)\n```\n\n## while-Schleife\n\nWiederholt, solange eine Bedingung gilt. Ändert sich nichts an der Bedingung, läuft sie endlos.\n\n```\nlaenge = 10\nwhile laenge < 200:\n    forward(laenge)\n    left(90)\n    laenge = laenge + 10\n```"
-  },
-  {
-   "id": "variablen",
-   "titel": "Variablen",
-   "text": "Eine Variable ist ein Name für einen Wert.\n\n```\nseite = 80\nn = 5\nforward(seite)\nleft(360 / n)\n```\n\nSo müssen Sie eine Zahl nur an einer Stelle ändern, und der Name sagt, wofür sie steht.\n\n## Variablen verändern\n\nDas Gleichheitszeichen heisst «bekommt den Wert»: Rechts wird gerechnet, links wird gespeichert.\n\n```\nlaenge = 10\nlaenge = laenge + 5   # laenge ist jetzt 15\nlaenge += 5           # Kurzform: jetzt 20\n```\n\nIn einer Schleife wächst die Variable bei jedem Durchlauf:\n\n```\nlaenge = 10\nfor i in range(20):\n    forward(laenge)\n    left(90)\n    laenge = laenge + 10\n```\n\nVerfolgen Sie bei Unklarheiten Schritt für Schritt, welchen Wert die Variable hat, oder lassen Sie ihn mit print(laenge) ausgeben.\n\n## Datentypen\n\n- Ganze Zahl (int): 10\n- Kommazahl (float): 2.5 (Punkt statt Komma)\n- Text (str): \"Hallo\"\n- Wahrheitswert (bool): True oder False\n\n```\nalter = int(\"16\")             # Text in Zahl umwandeln\nprint(\"Punkte: \" + str(42))   # Zahl in Text umwandeln\n```\n\nText und Zahl lassen sich nicht direkt mit + verbinden; dafür braucht es str()."
-  },
-  {
-   "id": "funktionen",
-   "titel": "Eigene Befehle (Funktionen)",
-   "text": "Mit def bringen Sie der Turtle einen neuen Befehl bei. Mehrere Zeilen stehen dann hinter einem Namen und lassen sich beliebig oft aufrufen.\n\n```\ndef quadrat():\n    for i in range(4):\n        forward(50)\n        left(90)\n\nquadrat()          # erst hier wird gezeichnet\nforward(70)\nquadrat()\n```\n\n- Die Definition muss vor dem ersten Aufruf stehen.\n- Alles, was zum Befehl gehört, ist eingerückt.\n- Namen ohne Leerzeichen, besser mit _ : zeichne_haus().\n- Ein guter Name sagt, was der Befehl tut.\n\n## Parameter\n\nParameter machen einen Befehl flexibel: Beim Aufruf bekommen sie ihren Wert.\n\n```\ndef quadrat(seite):\n    for i in range(4):\n        forward(seite)\n        left(90)\n\nquadrat(30)\nquadrat(80)\n```\n\n```\ndef vieleck(n, seite):\n    for i in range(n):\n        forward(seite)\n        left(360 / n)\n\nvieleck(6, 50)\n```\n\n```\ndef springe(x, y):     # wie goto, aber ohne Spur\n    penup()\n    goto(x, y)\n    pendown()\n```\n\n## Rückgabewert\n\nreturn gibt ein Ergebnis zurück und beendet den Befehl:\n\n```\ndef doppelt(zahl):\n    return 2 * zahl\n\nforward(doppelt(40))   # 80\n```"
-  },
-  {
-   "id": "animation",
-   "titel": "Bewegung (Animation)",
-   "text": "Bewegung entsteht, wenn sich ein Bild schnell ändert.\n\n## Die Turtle als Figur\n\nDie Turtle selbst kann die Figur sein, die sich bewegt:\n\n```\nshape(\"circle\")   # die Turtle wird zum Kreis\npenup()           # keine Spur\nsetheading(270)   # nach unten schauen\nfor i in range(40):\n    forward(10)\n```\n\nDas Tempo stellen Sie mit dem Regler oder mit `speed()` ein.\n\n## Bild für Bild\n\nFür eine gezeichnete Figur löscht man in jedem Durchlauf das alte Bild und zeichnet das neue:\n\n```\ntracer(0)          # nicht jeden Strich einzeln zeigen\nhideturtle()\nfor y in range(200, -200, -4):\n    clear()        # altes Bild weg\n    penup()\n    goto(0, y)\n    pendown()\n    circle(10)     # neues Bild\n    update()       # jetzt zeigen\n```\n\nJe kleiner der Schritt (hier −4), desto langsamer und flüssiger die Bewegung.\n\n## Spiele\n\nSoll die Figur auf Tasten reagieren, läuft die Bewegung mit `ontimer` (Konzept «Tasten und Timer»)."
-  },
-  {
-   "id": "verzweigungen",
-   "titel": "Verzweigungen",
-   "text": "Mit if entscheidet das Programm: Die eingerückten Befehle laufen nur, wenn die Bedingung wahr ist.\n\n```\nif x < 0:\n    color(\"red\")\nelif x == 0:\n    color(\"black\")\nelse:\n    color(\"blue\")\n```\n\n- if prüft die erste Bedingung.\n- elif («sonst wenn») prüft weitere, falls die vorigen falsch waren.\n- else («sonst») gilt, wenn keine Bedingung wahr war; es hat darum keine Bedingung.\n\n## Vergleiche\n\n```\n==   gleich (zwei Gleichheitszeichen!)\n!=   ungleich\n<  >  <=  >=\n```\n\nEin einzelnes = speichert einen Wert; zum Vergleichen braucht es ==.\n\n## Bedingungen verbinden\n\n```\nif x > -100 and x < 100:   # beides wahr\nif x < -200 or x > 200:    # mindestens eines wahr\nif not fertig:             # Gegenteil\n```"
-  },
-  {
-   "id": "modulo",
-   "titel": "Modulo",
-   "text": "% liefert den Rest einer Division, // das ganzzahlige Ergebnis.\n\n```\nprint(9 // 2)   # 4\nprint(9 % 2)    # 1, denn 9 = 4 · 2 + 1\n```\n\nDer Rest wiederholt sich: Bei % 3 entstehen 0, 1, 2, 0, 1, 2, … So lässt sich in einer Schleife abwechseln.\n\n```\nfor i in range(12):\n    if i % 2 == 0:       # gerade: 0, 2, 4, …\n        color(\"red\")\n    else:\n        color(\"blue\")\n    forward(20)\n```\n\n```\nfor i in range(12):\n    if i % 3 == 0:       # jeder dritte: 0, 3, 6, 9\n        dot(20)\n    forward(20)\n```"
-  },
-  {
-   "id": "text",
-   "titel": "Text und Ausgabe",
-   "text": "## print\n\nprint schreibt in die Ausgabe unter dem Feld:\n\n```\nprint(\"Hallo\")\nprint(\"Punkte:\", 12)\nname = \"Turtle\"\nprint(\"Hallo \" + name)\nprint(\"Radius: \" + str(35))\n```\n\n## write\n\nwrite schreibt ins Turtle-Feld, dort wo die Turtle steht:\n\n```\nwrite(\"Hallo\")\nwrite(\"Game over\", align=\"center\", font=(\"Arial\", 24, \"bold\"))\n```\n\n## Kommentare\n\nKommentare beginnen mit # und werden nicht ausgeführt. Mehrere Zeilen schliessen Sie mit \"\"\" ein:\n\n```\n# Das ist ein Kommentar\n\"\"\"\nDas auch,\nüber mehrere Zeilen.\n\"\"\"\n```"
-  },
-  {
-   "id": "eingaben",
-   "titel": "Eingaben",
-   "text": "input() fragt die Benutzerin oder den Benutzer. Die Antwort ist immer Text.\n\n```\nfarbe = input(\"Welche Farbe? \")\ncolor(farbe)\nradius = int(input(\"Welcher Radius? \"))   # int(): Text in Zahl umwandeln\ncircle(radius)\n```\n\nIm Tool erscheint dafür ein Eingabefeld unter der Ausgabe."
-  },
-  {
-   "id": "listen",
-   "titel": "Listen",
-   "text": "Eine Liste speichert mehrere Werte in einer Reihenfolge.\n\n```\nfarben = [\"red\", \"orange\", \"yellow\"]\nprint(farben[0])      # \"red\": Das erste Element hat die Nummer (den Index) 0\nprint(len(farben))    # 3 Elemente\n```\n\n## Durchlaufen\n\n```\nfor f in farben:          # f ist der Reihe nach jedes Element\n    color(f)\n    dot(30)\n    forward(40)\n```\n\n```\nfor i in range(len(farben)):   # i ist der Index: 0, 1, 2\n    print(i, farben[i])\n```\n\n## Ändern\n\n```\nfarben.append(\"green\")   # hinten anfügen\nfarben.insert(0, \"black\")  # an Position 0 einfügen\nfarben[1] = \"pink\"       # Element 1 ersetzen\nletzte = farben.pop()    # letztes Element herausnehmen\nfarben.pop(0)            # erstes Element herausnehmen\nfarben.remove(\"pink\")    # das erste «pink» entfernen\n```\n\n```\nneu = farben.copy()      # eine echte Kopie\n```\n\nAchtung: neu = farben gibt der gleichen Liste nur einen zweiten Namen."
-  },
-  {
-   "id": "objekte",
-   "titel": "Mehrere Turtles (Objekte)",
-   "text": "Mit Turtle() entsteht eine neue Turtle. Jede hat ihre eigene Position, Farbe und Richtung. Die Befehle schreiben Sie mit einem Punkt hinter ihren Namen.\n\n```\nfrom turtle import *\n\nanna = Turtle()\nben = Turtle()\nanna.color(\"red\")\nben.color(\"blue\")\nben.left(90)\nanna.forward(100)\nben.forward(100)\n```\n\nJede Turtle ist ein Objekt: Sie weiss selbst, wo sie ist (anna.xcor(), anna.ycor(), anna.pos()), und kennt ihre Befehle (anna.forward(…)).\n\n```\nprint(anna.distance(ben))   # Abstand zwischen zwei Turtles\n```\n\nMehrere Turtles lassen sich in einer Liste sammeln:\n\n```\nalle = []\nfor i in range(3):\n    t = Turtle()\n    t.penup()\n    t.goto(-200, -50 + 50 * i)\n    alle.append(t)\nfor t in alle:\n    t.forward(50)\n```"
-  },
-  {
-   "id": "ereignisse",
-   "titel": "Tasten und Timer (Ereignisse)",
-   "text": "Spiele reagieren auf Tasten und laufen im Takt. Dafür melden Sie eigene Befehle an; aufgerufen werden sie später, wenn etwas geschieht.\n\n## Tasten\n\n```\ndef nach_links():\n    left(30)\n\nonkey(nach_links, \"Left\")   # ohne Klammern: der Befehl wird nur angemeldet\nlisten()                    # ab jetzt auf Tasten achten\n```\n\nTastennamen: \"Left\", \"Right\", \"Up\", \"Down\", \"space\", \"a\" … \"z\". Klicken Sie ins Turtle-Feld, falls die Tasten nicht wirken.\n\n## Timer\n\n```\ndef schritt():\n    forward(5)\n    ontimer(schritt, 100)   # in 100 Millisekunden wieder\nschritt()\n```\n\n## Schnell zeichnen\n\n```\ntracer(0)    # nicht jeden Schritt einzeln zeigen\n...\nupdate()     # jetzt alles auf einmal zeigen\n```\n\n## Variablen ändern: global\n\nEin Befehl darf eine Variable von aussen nur ändern, wenn er sie mit global ankündigt:\n\n```\npunkte = 0\ndef treffer():\n    global punkte\n    punkte = punkte + 1\n```\n\nOhne global meldet Python einen Fehler (UnboundLocalError). Bei Listen braucht es kein global, solange Sie die Liste nur verändern (append, pop …)."
-  }
- ],
  "reihen": [
   {
    "id": "zeichnen",
@@ -4217,7 +4145,7 @@
      "hinweise": [
       "Das Futter ist eine weitere Turtle wie der Kopf. Wie hat der Kopf seine Form und Farbe bekommen?",
       "Damit Kopf und Futter sich genau treffen, liegt das Futter auf dem 20er-Raster: `randint(-9, 9) * 20` für x und für y.",
-      "Berührt? `kopf.distance(futter)` ist der Abstand. Für die Punktzahl braucht `schritt()` die Zeile `global punkte` (Konzept «Tasten und Timer», Abschnitt «global»)."
+      "Berührt? `kopf.distance(futter)` ist der Abstand. Für die Punktzahl braucht `schritt()` die Zeile `global punkte` (Konzept «Tasten, Klicks, Timer», Abschnitt «Variablen ändern: global»)."
      ],
      "checkliste": [
       "Futter erscheint an zufälligen Orten im Feld.",

@@ -17,7 +17,7 @@ Ein Link auf eine bestimmte Aufgabe: `…?kurs=turtle-aufgaben/beispiel&aufgabe=
 ## Aufbau eines Kurses
 
 ```
-<kurs>/kurs.json     Reihen, Aufgaben, Konzepte (Format: README des Tools, «Aufgabenformat»)
+<kurs>/kurs.json     Reihen und Aufgaben (Format: README des Tools, «Aufgabenformat»)
 <kurs>/bilder/…      optional, Bilder zu Aufgaben («bild»: "bilder/blume.png")
 ```
 
@@ -40,8 +40,11 @@ Der Beispielkurs ist so gegliedert:
   Dazu ★ Erweiterungen als Werkstatt.
 - Schnee als kleine Animation: «Es schneit» (Einheit 2, die Turtle als Figur) und «Die
   Schneeflocke fällt» (Einheit 3, `clear`/`update` mit eigenem Befehl).
-- **Konzepte**: Erklärungen zum Nachlesen (Knopf «Konzepte», Etiketten bei den Aufgaben),
-  angepasst aus <https://oinf.hexcode.ch/konzepte>.
+- **Konzepte**: Die Etiketten bei den Aufgaben und der Knopf «Konzepte» öffnen die Konzepte in der
+  Doku des Tools (nach <https://oinf.hexcode.ch/konzepte>, Nicolas Ruh): `befehle`, `variablen`,
+  `schleifen`, `verzweigungen`, `funktionen`, `modulo`, `zufall`, `farben`, `text`, `eingaben`,
+  `listen`, `objekte`, `ereignisse`, `animation`. Der Kurs braucht kein eigenes Feld `konzepte`;
+  nur ein Konzept, das das Tool nicht hat, käme dort mit neuer id dazu.
 
 ## Aufgaben schreiben
 

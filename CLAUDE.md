@@ -22,6 +22,9 @@ Aufgabenformat steht im README des Tools («Kursmodus», «Aufgabenformat»).
   ★ Selbstkontrolle mit `kontrolle`); danach Projekt Snake. Jede Aufgabe hat eine `art`.
 - Schlüssel für `vorher`/`nachher` mit dem Fragen-Werkzeug (`?werkzeug=frage`); keine Antworten
   im Klartext. Hinweise führen hin, verraten aber keinen fertigen Code.
+- Konzepte liegen im Tool (Doku, `assets/befehle.js`); Aufgaben verlinken sie per id
+  (`"konzepte": ["schleifen"]`). Eigene Konzepte im Kurs nur als Ergänzung mit neuer id, nie als
+  Kopie. Verweise im Text nennen die Titel aus dem Tool (z. B. Konzept «Tasten, Klicks, Timer»).
 - Felder, die das Tool noch nicht kennt, erst im Tool einbauen (`kurs.js` prüft streng).
 
 ## Testen
