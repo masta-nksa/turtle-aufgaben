@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lösungen · Dossier 1 · Zeichnen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../dossier/dossier.css">
+<script src="../../../dossier/dossier.js"></script>
+</head>
+<body>
+<div class="leiste">
+  <a href="index.html">Alle Lösungen</a>
+  <a href="../dossier-1-zeichnen.docx">Dossier (Word)</a>
+  <a href="https://masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel&amp;reihe=zeichnen">Einheit 1 im Tool</a>
+</div>
+<main class="blatt">
+<div class="eyebrow">Turtle · Lösungen zu Dossier 1</div>
+<h1>Zeichnen</h1>
+<p class="untertitel">Zuerst selbst lösen, dann vergleichen. Oft gibt es mehrere richtige Programme: Zeichnet Ihres dasselbe, ist es auch richtig. «Im Tool öffnen» lädt ein Programm ins Tool (es fragt zuerst).</p>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">1</span><span class="titel">Turtle spielen</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung"><p>Die Turtle steht am Ende bei (90, −40) und schaut nach links.</p></div>
+    <figure class="figur mitte" data-figur="a1" data-start data-ende data-bereich="-20 160 -70 70"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">2</span><span class="titel">Welche Figur?</span></div>
+  <div class="loesung">
+    <p><b>C.</b> Die Turtle dreht zweimal nach rechts, die Figur liegt also unterhalb der Startlinie. Nach 90° und 135° schaut sie schräg zurück zum Start; 113 ist ungefähr die Diagonale (80 · √2 ≈ 113). Es entsteht ein geschlossenes Dreieck.</p>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">3</span><span class="titel">Punkte im Koordinatensystem</span></div>
+  <div class="zwei">
+    <div class="loesung">
+      <p><b>a)</b> A (75, 50) · B (−100, 75) · C (−50, −75) · D (100, −100)</p>
+      <p><b>c)</b> Ein gleichschenkliges Dreieck: Die Spitze (−25, 100) liegt genau über der Mitte der Grundlinie.</p>
+    </div>
+    <figure class="figur mitte" data-figur="a3" data-achsen data-bereich="-125 125 -125 125" data-schritt="25" data-mm="5"><figcaption>b)</figcaption></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">4</span><span class="titel">Die Fahne</span></div>
+<pre class="tool" data-name="Dossier 1 · Fahne">left(90)
+forward(120)
+right(90)
+forward(60)
+right(90)
+forward(40)
+right(90)
+forward(60)</pre>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">5</span><span class="titel">Das Segelboot</span></div>
+<pre class="tool" data-name="Dossier 1 · Segelboot">penup()
+goto(-100, 0)
+pendown()
+goto(100, 0)
+goto(50, -50)
+goto(-50, -50)
+goto(-100, 0)
+penup()
+goto(0, 0)
+pendown()
+goto(0, 125)
+goto(75, 25)
+goto(0, 25)</pre>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">6</span><span class="titel">Kreise</span></div>
+  <div class="zwei">
+    <div class="loesung">
+      <p><b>a)</b></p>
+      <ul>
+        <li>rechts, <code>circle(-40)</code>: (0, −40)</li>
+        <li>oben, <code>circle(40)</code>: (−40, 0)</li>
+        <li>links, <code>circle(25)</code>: (0, −25)</li>
+      </ul>
+      <p>Die Mitte liegt immer r links von der Turtle (bei negativem r rechts).</p>
+      <p><b>b)</b> Eine liegende Acht aus zwei Kreisen, oben und unten, mit einem Punkt in der Mitte. Nach einem ganzen Kreis steht die Turtle wieder bei (0, 0) und schaut nach rechts.</p>
+    </div>
+    <figure class="figur mitte" data-figur="a6" data-achsen data-start data-bereich="-60 60 -80 80" data-zahlen="20"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">7</span><span class="titel">Fünf Fehler</span></div>
+  <div class="loesung">
+    <ul>
+      <li>Zeile 3: <code>dot(30, "red")</code>: Farben in Anführungszeichen</li>
+      <li>Zeile 4: <code>forward(100)</code>: kleines f</li>
+      <li>Zeile 5: <code>left(90)</code>: Klammern</li>
+      <li>Zeile 6: <code>penup()</code>: Klammern auch ohne Wert</li>
+      <li>Zeile 7: <code>goto(100, 50)</code>: Komma zwischen den Werten</li>
+    </ul>
+  </div>
+<pre class="tool" data-name="Dossier 1 · Fünf Fehler">from turtle import *
+
+dot(30, "red")
+forward(100)
+left(90)
+penup()
+goto(100, 50)
+pendown()
+color("blue")
+circle(50)</pre>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">8</span><span class="titel">Mein Bild planen</span></div>
+  <p>Hier gibt es keine Musterlösung. Ein mögliches Bild, eine Ampel:</p>
+<pre class="tool" data-name="Dossier 1 · Ampel">pensize(3)
+penup()
+goto(-40, -100)
+pendown()
+goto(40, -100)
+goto(40, 120)
+goto(-40, 120)
+goto(-40, -100)
+penup()
+goto(0, 80)
+dot(50, "red")
+goto(0, 10)
+dot(50, "orange")
+goto(0, -60)
+dot(50, "green")
+goto(-40, -130)
+write("AB")</pre>
+</section>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">9</span><span class="titel">In einem Zug?</span></div>
+  <div class="loesung">
+    <p><b>A und C</b> gehen in einem Zug, <b>B</b> nicht. Regel: Bei einer Ecke, an der eine ungerade Zahl von Linien zusammenkommt, muss der Weg beginnen oder enden. Mehr als zwei solche Ecken gehen also nicht. B hat vier Ecken mit je drei Linien; A und C haben nur zwei (unten links und unten rechts bei A, unten links und oben links bei C).</p>
+  </div>
+<pre class="tool" data-name="Dossier 1 · In einem Zug (C)">goto(100, 0)
+goto(100, 100)
+goto(50, 150)
+goto(0, 100)
+goto(100, 100)
+goto(0, 0)
+goto(0, 100)</pre>
+</section>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">10</span><span class="titel">Selbstkontrolle: Die Lampe</span></div>
+<pre class="tool" data-name="Dossier 1 · Lampe">penup()
+goto(-40, 0)
+pendown()
+goto(40, 0)
+penup()
+goto(0, 0)
+pendown()
+goto(0, 100)
+circle(30)
+penup()
+goto(0, 130)
+dot(20)</pre>
+  <p class="klein">Beim Kreis schaut die Turtle nach rechts, denn <code>goto</code> ändert die Richtung nicht. Darum liegt die Mitte r = 30 oberhalb, bei (0, 130).</p>
+</section>
+
+<p class="fuss">Turtle · Lösungen zu Dossier 1 «Zeichnen»</p>
+</main>
+
+<script>
+Dossier.figur("a1", function (t) {
+  t.forward(60); t.left(90); t.forward(40); t.right(90); t.forward(60); t.right(90); t.forward(80); t.right(90); t.forward(30);
+});
+Dossier.figur("a3", function (t) {
+  t.penup();
+  [["A", 75, 50], ["B", -100, 75], ["C", -50, -75], ["D", 100, -100]].forEach(function (p) {
+    t.goto(p[1], p[2]); t.dot(8, "#0f6b63"); t.goto(p[1] + 5, p[2] + 5); t.write(p[0], 10);
+  });
+  t.goto(-100, -50); t.pendown(); t.color("#a3411f"); t.pensize(3); t.goto(-25, 100); t.goto(50, -50); t.goto(-100, -50);
+});
+Dossier.figur("a6", function (t) { t.circle(30); t.circle(-30); t.dot(15); });
+</script>
+</body>
+</html>

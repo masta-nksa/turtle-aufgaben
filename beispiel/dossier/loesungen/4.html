@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lösungen · Dossier 4 · Veränderung</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../dossier/dossier.css">
+<script src="../../../dossier/dossier.js"></script>
+</head>
+<body>
+<div class="leiste">
+  <a href="index.html">Alle Lösungen</a>
+  <a href="../dossier-4-veraenderung.docx">Dossier (Word)</a>
+  <a href="https://masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel&amp;reihe=veraenderung">Einheit 4 im Tool</a>
+</div>
+<main class="blatt">
+<div class="eyebrow">Turtle · Lösungen zu Dossier 4</div>
+<h1>Veränderung</h1>
+<p class="untertitel">Zuerst selbst lösen, dann vergleichen. Oft gibt es mehrere richtige Programme: Zeichnet Ihres dasselbe, ist es auch richtig. «Im Tool öffnen» lädt ein Programm ins Tool (es fragt zuerst).</p>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">1</span><span class="titel">Werte verfolgen</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>a)</b></p>
+      <table class="werte">
+        <tr><th>i</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+        <tr><th>l bei <code>forward</code></th><td>10</td><td>25</td><td>40</td><td>55</td><td>70</td></tr>
+        <tr><th>l danach</th><td>25</td><td>40</td><td>55</td><td>70</td><td>85</td></tr>
+      </table>
+      <p><b>c)</b> 85. Die letzte Zuweisung läuft noch, auch wenn danach nicht mehr gezeichnet wird.</p>
+    </div>
+    <figure class="figur mitte" data-figur="a1" data-achsen data-start data-ende data-bereich="-50 60 -50 50" data-zahlen="20" data-mm="5"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">2</span><span class="titel">Welcher Fächer?</span></div>
+  <div class="loesung">
+    <p><b>B.</b> Der erste Strahl ist 80 lang und zeigt nach rechts, jeder weitere ist 10 kürzer und 30° weiter links. Der letzte (i = 5) ist 80 − 50 = 30 lang. A wird länger statt kürzer, C bleibt gleich lang, D dreht nach rechts.</p>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">3</span><span class="titel">Was liefert range?</span></div>
+  <div class="loesung">
+    <table>
+      <tr><th style="width:34%">Aufruf</th><th>Zahlen</th><th style="width:22%">Anzahl Durchläufe</th></tr>
+      <tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td><td>5</td></tr>
+      <tr><td><code>range(2, 7)</code></td><td>2, 3, 4, 5, 6</td><td>5</td></tr>
+      <tr><td><code>range(0, 20, 5)</code></td><td>0, 5, 10, 15</td><td>4</td></tr>
+      <tr><td><code>range(10, 0, -3)</code></td><td>10, 7, 4, 1</td><td>4</td></tr>
+      <tr><td><code>range(20, 201, 20)</code></td><td>20, 40, 60, … 200</td><td>10</td></tr>
+      <tr><td><code>range(15, 91, 15)</code></td><td>15, 30, 45, 60, 75, 90</td><td>6</td></tr>
+    </table>
+    <p class="klein">Im letzten Aufruf ist jede Endzahl von 91 bis 105 richtig. Die Endzahl selbst gehört nie dazu.</p>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">4</span><span class="titel">Spirale nach innen</span></div>
+  <p><b>a)</b> mit einer Variablen</p>
+<pre class="tool" data-name="Dossier 4 · Spirale nach innen">laenge = 150
+for i in range(14):
+    forward(laenge)
+    left(90)
+    laenge = laenge - 10</pre>
+  <p><b>b)</b> mit <code>range</code>: 150, 140, … 20 sind 14 Zahlen</p>
+<pre class="tool" data-name="Dossier 4 · Spirale nach innen (range)">for laenge in range(150, 10, -10):
+    forward(laenge)
+    left(90)</pre>
+  <div class="loesung"><p><b>c)</b> 150 − 13 · 10 = 20.</p></div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">5</span><span class="titel">Zwei Fehler in der Achteck-Spirale</span></div>
+  <div class="loesung">
+    <p><b>a)</b> Zeile 2: <code>laenge</code> bekommt erst in Zeile 5 einen Wert, also nach der Schleife. Python meldet <code>NameError: name 'laenge' is not defined</code>.</p>
+    <p><b>b)</b> Steht <code>laenge = 20</code> am Anfang, aber Zeile 4 bleibt <code>laenge + 10</code>, dann wird zwar gerechnet, aber das Ergebnis nicht gespeichert. Alle Linien sind 20 lang: Die Turtle zeichnet ein Achteck, zweimal übereinander.</p>
+  </div>
+<pre class="tool" data-name="Dossier 4 · Achteck-Spirale">laenge = 20
+for i in range(16):
+    forward(laenge)
+    left(45)
+    laenge = laenge + 10</pre>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">6</span><span class="titel">Wachsende Stufen (Zeilen ordnen)</span></div>
+<pre class="tool" data-name="Dossier 4 · Wachsende Stufen">for s in range(10, 60, 10):
+    left(90)
+    forward(s)
+    right(90)
+    forward(s)</pre>
+  <div class="loesung">
+    <p>Reihenfolge der Streifen: 3, 5, 1, 2, 4 (die beiden <code>forward(s)</code> sind austauschbar). Alles nach <code>for</code> eine Stufe eingerückt.</p>
+    <p><code>s</code> ist nacheinander 10, 20, 30, 40, 50.</p>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">7</span><span class="titel">Drei Wege zum gleichen Bild</span></div>
+  <div class="zwei">
+    <div>
+      <p><b>B</b> mit <code>for l in range(…)</code></p>
+<pre class="tool" data-name="Dossier 4 · Drei Wege (B)">for l in range(20, 101, 20):
+    forward(l)
+    back(l)
+    left(20)</pre>
+    </div>
+    <div>
+      <p><b>C</b> mit <code>i</code> in einer Rechnung</p>
+<pre class="tool" data-name="Dossier 4 · Drei Wege (C)">for i in range(5):
+    forward(20 + 20 * i)
+    back(20 + 20 * i)
+    left(20)</pre>
+    </div>
+  </div>
+  <p class="klein">Bei B ist jede Endzahl von 101 bis 120 richtig, bei C auch <code>20 * (i + 1)</code>. Welcher Weg am leichtesten zu lesen ist, ist Ansichtssache; wichtig ist eine Begründung. B zeigt die Längen direkt, A lässt sich am leichtesten verändern (z. B. <code>l = l * 2</code>).</p>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">8</span><span class="titel">Spiralen erforschen</span></div>
+  <div class="zwei">
+    <div><p><b>left(91)</b></p><figure class="figur" data-figur="a8-a" data-ohne-raster data-mm="1.5"></figure><p class="klein">Eine eckige Spirale, die sich langsam dreht: Jede Runde ist um 4° verschoben.</p></div>
+    <div><p><b>left(120)</b></p><figure class="figur" data-figur="a8-b" data-ohne-raster data-mm="1.5"></figure><p class="klein">Eine dreieckige Spirale.</p></div>
+    <div><p><b>left(60)</b></p><figure class="figur" data-figur="a8-c" data-ohne-raster data-mm="1.5"></figure><p class="klein">Eine sechseckige Spirale.</p></div>
+    <div><p><b>laenge + 1</b></p><figure class="figur" data-figur="a8-d" data-ohne-raster data-mm="5"></figure><p class="klein">Wie vorher, aber viel enger und kleiner.</p></div>
+  </div>
+  <p>Die eigene Spirale hat keine Musterlösung. Ein Beispiel: Länge und Dicke werden grösser, der Winkel ist fast 90°.</p>
+<pre class="tool" data-name="Dossier 4 · Meine Spirale">speed(0)
+color("purple")
+laenge = 5
+dicke = 1
+for i in range(60):
+    pensize(dicke)
+    forward(laenge)
+    left(89)
+    laenge = laenge + 5
+    dicke = dicke + 0.2</pre>
+</section>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">9</span><span class="titel">Wie lang ist die Spirale?</span></div>
+  <div class="loesung">
+    <p><b>a)</b> 10 + 300 = 310, 20 + 290 = 310, … Das sind 15 Paare: 15 · 310 = 4650.</p>
+  </div>
+<pre class="tool" data-name="Dossier 4 · Länge der Spirale">summe = 0
+laenge = 10
+for i in range(30):
+    forward(laenge)
+    left(90)
+    summe = summe + laenge
+    laenge = laenge + 10
+print(summe)</pre>
+  <p class="klein"><code>summe = summe + laenge</code> muss vor <code>laenge = laenge + 10</code> stehen, sonst wird jede Linie 10 zu lang gezählt.</p>
+</section>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">10</span><span class="titel">Selbstkontrolle: Schrumpfender Fächer</span></div>
+<pre class="tool" data-name="Dossier 4 · Schrumpfender Fächer">laenge = 100
+for i in range(12):
+    forward(laenge)
+    back(laenge)
+    left(15)
+    laenge = laenge - 8</pre>
+  <div class="loesung"><p>Der letzte Strahl ist 100 − 11 · 8 = 12 lang.</p></div>
+</section>
+
+<p class="fuss">Turtle · Lösungen zu Dossier 4 «Veränderung»</p>
+</main>
+
+<script>
+Dossier.figur("a1", function (t) { var l = 10; for (var i = 0; i < 5; i++) { t.forward(l); t.left(90); l += 15; } });
+function spirale(t, winkel, plus) { t.pensize(0); var l = 5; for (var i = 0; i < 60; i++) { t.forward(l); t.left(winkel); l += plus; } }
+Dossier.figur("a8-a", function (t) { spirale(t, 91, 4); });
+Dossier.figur("a8-b", function (t) { spirale(t, 120, 4); });
+Dossier.figur("a8-c", function (t) { spirale(t, 60, 4); });
+Dossier.figur("a8-d", function (t) { spirale(t, 90, 1); });
+</script>
+</body>
+</html>

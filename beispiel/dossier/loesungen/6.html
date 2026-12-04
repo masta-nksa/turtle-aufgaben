@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lösungen · Dossier 6 · Interaktion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../dossier/dossier.css">
+<script src="../../../dossier/dossier.js"></script>
+</head>
+<body>
+<div class="leiste">
+  <a href="index.html">Alle Lösungen</a>
+  <a href="../dossier-6-interaktion.docx">Dossier (Word)</a>
+  <a href="https://masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel&amp;reihe=interaktion">Einheit 6 im Tool</a>
+</div>
+<main class="blatt">
+<div class="eyebrow">Turtle · Lösungen zu Dossier 6</div>
+<h1>Interaktion</h1>
+<p class="untertitel">Zuerst selbst lösen, dann vergleichen. Oft gibt es mehrere richtige Programme: Zeichnet Ihres dasselbe, ist es auch richtig. «Im Tool öffnen» lädt ein Programm ins Tool (es fragt zuerst).</p>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">1</span><span class="titel">Zwei Turtles</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>a)</b> anna (blau): drei Seiten eines Quadrats mit Seite 40, nach links drehend. ben (rot): drei Seiten eines Quadrats mit Seite 30, nach rechts drehend.</p>
+      <p><b>b)</b> anna steht bei (0, 40) und schaut nach unten. ben steht bei (30, 0) und schaut nach links.</p>
+    </div>
+    <figure class="figur mitte" data-figur="a1" data-achsen data-bereich="-30 70 -30 70" data-zahlen="20" data-mm="5"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">2</span><span class="titel">Wer bewegt sich?</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>a)</b> Zwei: anna und die Standard-Turtle, die Befehle ohne Objekt ausführt (<code>left(90)</code>, <code>forward(50)</code>).</p>
+      <p><b>b)</b> anna zeichnet rot von (0, 0) nach (80, 0) und dann nach oben bis (80, 30). Die Standard-Turtle zeichnet schwarz von (0, 0) nach (0, 50).</p>
+      <p><b>c)</b> <code>anna.left(90)</code> und <code>anna.forward(50)</code> schreiben.</p>
+    </div>
+    <figure class="figur mitte" data-figur="a2" data-achsen data-bereich="-20 100 -20 70" data-zahlen="20" data-mm="5"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">3</span><span class="titel">Mit Listen rechnen</span></div>
+  <div class="loesung">
+    <table class="werte">
+      <tr><td><code>farben[0]</code></td><td><code>"red"</code></td><td><code>len(farben)</code></td><td>5</td></tr>
+      <tr><td><code>farben[3]</code></td><td><code>"green"</code></td><td><code>farben[len(farben) - 1]</code></td><td><code>"blue"</code></td></tr>
+      <tr><td><code>farben[5]</code></td><td>Fehler: <code>IndexError</code></td><td><code>len(farben)</code> nach <code>append</code></td><td>6</td></tr>
+    </table>
+    <p>Der Index von <code>"yellow"</code> ist 2. Der Index beginnt bei 0, darum ist der grösste Index 4 und <code>farben[5]</code> gibt es nicht.</p>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">4</span><span class="titel">Eine Liste zeichnet</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>a)</b> (0, 0) → (60, 0) → (60, 20) → (20, 20) → (20, 0) → (40, 0) → (40, 40)</p>
+      <p><b>b)</b> 40.</p>
+      <p><b>c)</b></p>
+    </div>
+    <figure class="figur mitte" data-figur="a4" data-achsen data-start data-ende data-bereich="-30 70 -30 70" data-zahlen="20" data-mm="5"></figure>
+  </div>
+<pre class="tool" data-name="Dossier 6 · Eine Liste zeichnet">laengen = [60, 20, 40, 20, 20, 40]
+for i in range(len(laengen)):
+    forward(laengen[i])
+    left(90)</pre>
+  <p class="klein"><code>range(6)</code> geht auch, aber <code>len(laengen)</code> stimmt noch, wenn die Liste länger wird.</p>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">5</span><span class="titel">Punkte aus einer Liste</span></div>
+<pre class="tool" data-name="Dossier 6 · Punkte aus einer Liste">groessen = [10, 30, 20, 40, 15]
+penup()
+for i in range(len(groessen)):
+    goto(-100 + 50 * i, 0)
+    dot(groessen[i])</pre>
+  <p class="klein">Auch richtig: <code>goto(-100, 0)</code> vor der Schleife, dann <code>for g in groessen:</code> mit <code>dot(g)</code> und <code>forward(50)</code>.</p>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">6</span><span class="titel">Tasten drücken auf Papier</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>a)</b> ↑ ↑ zeichnen von (0, 0) bis (60, 0). ← dreht nach oben, ↑ zeichnet bis (60, 30). Die Leertaste hebt den Stift: ↑ geht ohne Spur bis (60, 60). ← dreht nach links, die Leertaste senkt den Stift, ↑ ↑ zeichnen bis (0, 60).</p>
+      <p><b>b)</b> <code>vor</code> läuft 6-mal, einmal pro ↑. Zeile 13 läuft nur einmal, beim Start: Sie meldet den Befehl für die Taste an, sie ruft ihn nicht auf.</p>
+    </div>
+    <figure class="figur mitte" data-figur="a6" data-achsen data-start data-ende data-bereich="-30 90 -20 90" data-zahlen="30" data-mm="5"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">7</span><span class="titel">Vier Fehler im Spiel</span></div>
+  <div class="loesung">
+    <ul>
+      <li><code>def treffer(x, y):</code> Ein Befehl für <code>onscreenclick</code> bekommt die Koordinaten des Klicks.</li>
+      <li><code>global punkte</code> als erste Zeile in <code>treffer</code>: Sonst ist <code>punkte</code> im Befehl eine neue, leere Variable (Fehler beim Klick).</li>
+      <li><code>onkey(vor, "Up")</code> ohne Klammern: Der Befehl wird angemeldet, nicht sofort aufgerufen.</li>
+      <li><code>listen()</code> am Schluss fehlt, sonst kommen die Tasten nicht an.</li>
+    </ul>
+  </div>
+<pre class="tool" data-name="Dossier 6 · Vier Fehler im Spiel">punkte = 0
+
+def vor():
+    forward(20)
+
+def treffer(x, y):
+    global punkte
+    punkte = punkte + 1
+    print("Punkte:", punkte)
+
+onkey(vor, "Up")
+onscreenclick(treffer)
+listen()</pre>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">8</span><span class="titel">Im Takt</span></div>
+  <div class="loesung">
+    <p><b>a)</b> 10 Schritte pro Sekunde (alle 100 Millisekunden einer).</p>
+    <p><b>b)</b> Nach 36 Schritten hat sie sich um 360° gedreht, also nach 3,6 Sekunden. Entstanden ist ein 36-Eck, fast ein Kreis.</p>
+    <p><b>c)</b> Die Turtle macht nur einen Schritt: <code>schritt</code> meldet sich nicht wieder an.</p>
+    <p><b>d)</b> Nichts: <code>schritt</code> ist nur definiert, niemand ruft ihn ein erstes Mal auf.</p>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">9</span><span class="titel">Meine Zeichenmaschine planen</span></div>
+  <p>Keine Musterlösung. Ein Beispiel mit sechs Tasten: Pfeiltasten zum Fahren (vertraut), Leertaste für den Stift (gross, gut zu treffen), <code>f</code> für Farbe und <code>d</code> für Dicke (Anfangsbuchstaben).</p>
+  <table>
+    <tr><th style="width:18%">Taste</th><th style="width:30%">Befehl</th><th>Was passiert?</th></tr>
+    <tr><td>↑ <code>"Up"</code></td><td><code>vor()</code></td><td>10 vorwärts</td></tr>
+    <tr><td>← <code>"Left"</code></td><td><code>links()</code></td><td>15° nach links</td></tr>
+    <tr><td>→ <code>"Right"</code></td><td><code>rechts()</code></td><td>15° nach rechts</td></tr>
+    <tr><td>Leertaste <code>"space"</code></td><td><code>stift()</code></td><td>Stift hoch, beim nächsten Mal wieder unten</td></tr>
+    <tr><td><code>"f"</code></td><td><code>farbe()</code></td><td>nächste Farbe aus der Liste</td></tr>
+    <tr><td><code>"d"</code></td><td><code>dicker()</code></td><td>Stift eins dicker</td></tr>
+  </table>
+<pre class="tool" data-name="Dossier 6 · Zeichenmaschine">shape("turtle")
+farben = ["black", "red", "green", "blue"]
+nummer = 0
+
+def vor():
+    forward(10)
+
+def links():
+    left(15)
+
+def rechts():
+    right(15)
+
+def stift():
+    if isdown():
+        penup()
+    else:
+        pendown()
+
+def farbe():
+    global nummer
+    nummer = (nummer + 1) % len(farben)
+    color(farben[nummer])
+
+def dicker():
+    pensize(pensize() + 1)
+
+onkey(vor, "Up")
+onkey(links, "Left")
+onkey(rechts, "Right")
+onkey(stift, "space")
+onkey(farbe, "f")
+onkey(dicker, "d")
+listen()</pre>
+  <p class="klein"><code>% len(farben)</code> sorgt dafür, dass nach der letzten Farbe wieder die erste kommt.</p>
+</section>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">10</span><span class="titel">Vier Turtles in einer Liste</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>a)</b> Die vier Turtles schauen nach rechts, oben, links und unten. Jede zeichnet drei Seiten eines Quadrats mit Seite 40, nach links drehend. Zusammen entsteht ein Fenster: ein grosses Quadrat mit einem Kreuz darin.</p>
+      <p><b>b)</b> 4 · 3 = 12 Linien. Keine liegt doppelt.</p>
+    </div>
+    <figure class="figur mitte" data-figur="a10" data-achsen data-bereich="-50 50 -50 50" data-zahlen="20" data-mm="5"></figure>
+  </div>
+</section>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">11</span><span class="titel">Selbstkontrolle: Bunte Quadrate</span></div>
+<pre class="tool" data-name="Dossier 6 · Bunte Quadrate">seiten = [20, 40, 60, 80]
+farben = ["red", "orange", "green", "blue"]
+for i in range(len(seiten)):
+    color(farben[i])
+    for k in range(4):
+        forward(seiten[i])
+        left(90)</pre>
+  <p class="klein">Die innere Schleife braucht eine andere Variable als die äussere (hier <code>k</code>), sonst wird <code>i</code> überschrieben.</p>
+</section>
+
+<p class="fuss">Turtle · Lösungen zu Dossier 6 «Interaktion»</p>
+</main>
+
+<script>
+Dossier.figur("a1", function (t) {
+  t.pensize(2);
+  t.color("#1f5fa3"); for (var i = 0; i < 3; i++) { t.forward(40); t.left(90); }
+  t.penup(); t.goto(42, 22); t.write("anna", 8);
+  t.goto(0, 0); t.setheading(90); t.pendown(); t.color("#c0392b");
+  for (var k = 0; k < 3; k++) { t.forward(30); t.right(90); }
+  t.penup(); t.goto(8, 18); t.write("ben", 8);
+});
+Dossier.figur("a2", function (t) {
+  t.pensize(2);
+  t.color("red"); t.forward(80); t.left(90); t.forward(30);
+  t.penup(); t.goto(0, 0); t.setheading(90); t.pendown(); t.color("black"); t.forward(50);
+});
+Dossier.figur("a4", function (t) { [60, 20, 40, 20, 20, 40].forEach(function (l) { t.forward(l); t.left(90); }); });
+Dossier.figur("a6", function (t) {
+  t.forward(60); t.left(90); t.forward(30); t.penup(); t.forward(30); t.left(90); t.pendown(); t.forward(60);
+});
+Dossier.figur("a10", function (t) {
+  for (var r = 0; r < 4; r++) {
+    t.penup(); t.goto(0, 0); t.setheading(90 * r); t.pendown();
+    for (var k = 0; k < 3; k++) { t.forward(40); t.left(90); }
+  }
+  t.penup(); t.goto(0, 0);
+});
+</script>
+</body>
+</html>

@@ -9,7 +9,7 @@ es aus, als wären die Aufgaben im Tool eingebaut.
 
 | Ordner | Kurs | Link für die Klasse |
 | --- | --- | --- |
-| `beispiel/` | Programmieren mit der Turtle: 6 Einheiten und Projekt Snake (10–12 Doppelstunden); dazu 6 Dossiers für Papier (`beispiel/dossier/`) | <https://masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel> |
+| `beispiel/` | Programmieren mit der Turtle: 6 Einheiten und Projekt Snake (10–12 Doppelstunden); dazu 6 Dossiers für Papier (Word) mit Lösungen online (`beispiel/dossier/`) | <https://masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel> |
 
 Ein Link auf eine bestimmte Aufgabe: `…?kurs=turtle-aufgaben/beispiel&aufgabe=achteck`
 (in der Aufgabe: «Link zum Teilen kopieren»).
@@ -19,7 +19,7 @@ Ein Link auf eine bestimmte Aufgabe: `…?kurs=turtle-aufgaben/beispiel&aufgabe=
 ```
 <kurs>/kurs.json     Reihen und Aufgaben (Format: README des Tools, «Aufgabenformat»)
 <kurs>/bilder/…      optional, Bilder zu Aufgaben («bild»: "bilder/blume.png")
-<kurs>/dossier/…     optional, Dossiers für Papier (siehe «Dossiers für Papier»)
+<kurs>/dossier/…     optional, Dossiers für Papier und ihre Lösungen (siehe «Dossiers für Papier»)
 ```
 
 Der Beispielkurs ist so gegliedert:
@@ -49,9 +49,9 @@ Der Beispielkurs ist so gegliedert:
 
 ## Dossiers für Papier
 
-Zu den Einheiten 1–6 des Beispielkurses gibt es je ein Dossier zum Ausdrucken (A4, im Browser
-«Drucken» oder «Als PDF sichern»): <https://masta-nksa.github.io/turtle-aufgaben/beispiel/dossier/>.
-Es lässt sich ohne Computer bearbeiten oder zusätzlich zu den Aufgaben im Tool.
+Zu den Einheiten 1–6 des Beispielkurses gibt es je ein Dossier als Word-Datei (A4), zum Ausdrucken
+und Anpassen: <https://masta-nksa.github.io/turtle-aufgaben/beispiel/dossier/>. Es lässt sich ohne
+Computer bearbeiten oder zusätzlich zu den Aufgaben im Tool.
 
 - **Lernziele** in der Ich-Form mit Anforderungsbereich (AFB I–III) und Selbsteinschätzung.
 - **Theorie**: Zusammenfassung der Einheit mit Beispielen, Bildern und Stolpersteinen, passend zu
@@ -61,25 +61,37 @@ Es lässt sich ohne Computer bearbeiten oder zusätzlich zu den Aufgaben im Tool
   Einrückungslinien), Zeilen ordnen (Streifen zum Nummerieren oder Ausschneiden), Fehler finden,
   Werkstatt zum Planen, ★ Knobeln, ★ Selbstkontrolle. Etiketten verweisen auf die passende
   Aufgabe im Tool («Im Tool: …») oder sagen, dass sich das Programm im Tool prüfen lässt.
+- **Lösungen** online: Zu Beginn der Übungen führt ein QR-Code auf die Lösungsseite des Dossiers.
+  Dort stehen Antworten, Bilder und Programme; «Im Tool öffnen» lädt ein Programm über den
+  Teilen-Link ins Tool (das Tool fragt zuerst, gestartet wird nichts).
 
 ```
-dossier/dossier.css          Druck-Layout (A4), für alle Kurse
-dossier/dossier.js           zeichnet Figuren, Karo-Raster und Schreibzeilen (ohne Bibliothek)
-beispiel/dossier/index.html  Übersicht
-beispiel/dossier/1-zeichnen.html … 6-interaktion.html
+beispiel/dossier/index.html                     Übersicht mit Downloads
+beispiel/dossier/dossier-1-zeichnen.docx …       die sechs Dossiers (Word)
+  dossier-6-interaktion.docx
+beispiel/dossier/loesungen/1.html … 6.html      Lösungen (Ziel der QR-Codes)
+dossier/dossier.css, dossier/dossier.js          Layout und Figuren der Lösungsseiten, für alle Kurse
 ```
 
-Bilder entstehen beim Öffnen aus einer kleinen Turtle in JavaScript, im Dossier unten:
-`Dossier.figur("haus", function (t) { t.goto(100, 0); … })` und im Text
+Die Word-Dateien sind die Vorlage: Änderungen direkt in Word machen. Die QR-Codes zeigen auf
+`https://masta-nksa.github.io/turtle-aufgaben/<kurs>/dossier/loesungen/<n>.html`; Dateinamen der
+Lösungsseiten darum nicht ändern.
+
+Lösungen gibt es nur zu den Übungen der Dossiers, nie zu den Aufgaben im Tool. Eine Übung, die
+einer Aufgabe im Tool gleicht, wird darum so abgeändert, dass ihre Lösung die Aufgabe im Tool
+nicht verrät.
+
+Bilder der Lösungsseiten entstehen beim Öffnen aus einer kleinen Turtle in JavaScript, unten auf
+der Seite: `Dossier.figur("haus", function (t) { t.goto(100, 0); … })` und im Text
 `<figure class="figur" data-figur="haus" data-start data-achsen></figure>`. Die Turtle `t` kennt
 `forward`, `back`, `left`, `right`, `goto`, `setheading`, `penup`, `pendown`, `circle(r, extent)`,
-`dot(d, farbe)`, `color`, `pensize`, `begin_fill`, `end_fill`, `write(text, pt)`. Ein leeres
-Raster: `<figure class="raster" data-bereich="-100 100 -100 100">`. Weitere Attribute (Massstab,
-Achsen, Turtle am Start/Ende) stehen am Anfang von `dossier.js`; Schreibzeilen:
-`<div class="schreiben" data-zeilen="8"></div>`.
+`dot(d, farbe)`, `color`, `pensize`, `begin_fill`, `end_fill`, `write(text, pt)`. Weitere
+Attribute (Massstab, Achsen, Turtle am Start/Ende) stehen am Anfang von `dossier.js`. Programme
+stehen in `<pre class="tool" data-name="Dossier 1 · Fahne">…</pre>`; `dossier.js` setzt den Link
+«Im Tool öffnen» darunter (`from turtle import *` kommt davor, wenn es fehlt).
 
-Auch hier: keine Lösungen im Repo. Jeder Codeblock der Theorie muss mit `from turtle import *`
-davor im Tool fehlerfrei laufen.
+Jeder Codeblock der Theorie und jedes Lösungsprogramm muss mit `from turtle import *` davor im
+Tool fehlerfrei laufen.
 
 ## Aufgaben schreiben
 

@@ -10,8 +10,9 @@ Aufgabenformat steht im README des Tools («Kursmodus», «Aufgabenformat»).
 - Texte auf Deutsch (Schweiz, «ss» statt «ß»), Anrede «Sie», Anführungszeichen «…».
 - Alle Programme mit `from turtle import *` (Befehle ohne Objekt); erst in den Spielbausteinen
   `kopf = Turtle()` usw.
-- **Keine Lösungen und keine Testskripte im Repo.** Zielbilder entstehen mit dem
-  Zielbild-Werkzeug des Tools (`?werkzeug=ziel`) aus einer Lösung, die nicht eingecheckt wird.
+- **Keine Lösungen zu Aufgaben im Tool und keine Testskripte im Repo** (Lösungen gibt es nur zu
+  Übungen der Dossiers, siehe unten). Zielbilder entstehen mit dem Zielbild-Werkzeug des Tools
+  (`?werkzeug=ziel`) aus einer Lösung, die nicht eingecheckt wird.
 - Aufgaben-`id`s nie ändern oder wiederverwenden (Fortschritt und Programme im Browser hängen
   daran). Neue Aufgaben bekommen neue ids.
 - Text so genau, dass das Zielbild eindeutig ist (Start, Längen, Drehrichtung, Farbnamen, wenn
@@ -26,10 +27,13 @@ Aufgabenformat steht im README des Tools («Kursmodus», «Aufgabenformat»).
   (`"konzepte": ["schleifen"]`). Eigene Konzepte im Kurs nur als Ergänzung mit neuer id, nie als
   Kopie. Verweise im Text nennen die Titel aus dem Tool (z. B. Konzept «Tasten, Klicks, Timer»).
 - Felder, die das Tool noch nicht kennt, erst im Tool einbauen (`kurs.js` prüft streng).
-- Dossiers (`<kurs>/dossier/`, gemeinsam `dossier/dossier.css` und `dossier.js`): je Einheit
+- Dossiers (`<kurs>/dossier/`): je Einheit eine Word-Datei (die Vorlage, in Word ändern) mit
   Lernziele (Ich-Form, AFB), Theorie, Übungen für Papier; andere Aufgaben als im Tool, aber gleicher
-  Rhythmus und Etiketten «Im Tool: …» mit den Titeln aus `kurs.json`. Keine Lösungen. Ändert sich
-  eine Einheit im Kurs, das Dossier nachführen.
+  Rhythmus und Etiketten «Im Tool: …» mit den Titeln aus `kurs.json`. Ändert sich eine Einheit im
+  Kurs, das Dossier nachführen.
+- Lösungen nur zu Dossier-Übungen, in `<kurs>/dossier/loesungen/<n>.html` (Ziel der QR-Codes,
+  Namen nie ändern; gemeinsam `dossier/dossier.css` und `dossier.js`), nie zu Aufgaben im Tool.
+  Gleicht eine Dossier-Übung einer Aufgabe im Tool, sie so abändern, dass die Lösung nichts verrät.
 
 ## Testen
 
@@ -37,5 +41,7 @@ Beide Repos nebeneinander, Server im Ordner darüber, `…/turtle/?kurs=turtle-a
 Testskripte nur im Scratchpad. Prüfen: Kurs lädt ohne Warnung in der Konsole, jede Lösung
 besteht ihr Zielbild, kein Startcode besteht es schon, jede richtige Antwort passt (Bildantwort
 zum Startcode), Fehler- und Ordnen-Startcodes melden einen Fehler.
-Dossiers: mit Playwright als PDF drucken (`file://` genügt), Seiten ansehen (keine halbleeren
-Seiten, nichts abgeschnitten, keine Konsolenfehler, keine «Figur … fehlt»); Theorie-Codeblöcke laufen.
+Dossiers: Word nach PDF umwandeln und Seiten ansehen (keine halbleeren Seiten, nichts
+abgeschnitten); Theorie-Codeblöcke laufen. Lösungsseiten: Desktop und Handybreite (kein
+horizontales Scrollen, keine Konsolenfehler, keine «Figur … fehlt»), jedes Programm über
+«Im Tool öffnen» im Tool starten.

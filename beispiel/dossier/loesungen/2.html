@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lösungen · Dossier 2 · Wiederholen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../dossier/dossier.css">
+<script src="../../../dossier/dossier.js"></script>
+</head>
+<body>
+<div class="leiste">
+  <a href="index.html">Alle Lösungen</a>
+  <a href="../dossier-2-wiederholen.docx">Dossier (Word)</a>
+  <a href="https://masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel&amp;reihe=wiederholen">Einheit 2 im Tool</a>
+</div>
+<main class="blatt">
+<div class="eyebrow">Turtle · Lösungen zu Dossier 2</div>
+<h1>Wiederholen</h1>
+<p class="untertitel">Zuerst selbst lösen, dann vergleichen. Oft gibt es mehrere richtige Programme: Zeichnet Ihres dasselbe, ist es auch richtig. «Im Tool öffnen» lädt ein Programm ins Tool (es fragt zuerst).</p>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">1</span><span class="titel">Turtle spielen mit Schleife</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>a)</b> Drei Seiten eines Quadrats, dann 30 nach unten. Am Ende steht die Turtle bei (0, 30) und schaut nach unten.</p>
+      <p><b>b)</b> Zeile 2 läuft 3-mal, Zeile 4 einmal (nach der Schleife).</p>
+      <p><b>c)</b> Dann läuft auch <code>forward(30)</code> dreimal, jedes Mal direkt nach der Drehung. Die Turtle zeichnet einen anderen Weg (rechts im Bild, grau).</p>
+    </div>
+    <figure class="figur mitte" data-figur="a1" data-start data-ende data-bereich="-50 90 -30 100"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">2</span><span class="titel">Fünfeck oder Stern?</span></div>
+  <div class="loesung">
+    <p><b>B</b>, ein Stern. 5 · 144° = 720°: Die Turtle dreht sich zweimal ganz herum, darum entsteht ein Stern und kein Fünfeck (das bräuchte 5 · 72° = 360°). Sie dreht nach links, der Stern liegt also oberhalb der ersten Linie.</p>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">3</span><span class="titel">Vielecke berechnen</span></div>
+  <div class="loesung">
+    <table class="werte">
+      <tr><th>Ecken n</th><th>3</th><th>5</th><th>8</th><th>10</th><th>12</th><th>36</th></tr>
+      <tr><th>Drehung in Grad</th><td>120</td><td>72</td><td>45</td><td>36</td><td>30</td><td>10</td></tr>
+    </table>
+    <p><b>b)</b> 36 Seiten zu 50: Der Umfang ist ungefähr 36 · 50 = 1800.</p>
+  </div>
+<pre class="tool" data-name="Dossier 2 · Zehneck">for i in range(10):
+    forward(50)
+    left(36)</pre>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">4</span><span class="titel">Kürzer mit einer Schleife</span></div>
+  <p>Das Stück, das sich wiederholt: <code>forward(40)</code>, <code>right(120)</code>, <code>forward(40)</code>, <code>left(120)</code>, viermal. <code>left(60)</code> kommt einmal davor.</p>
+<pre class="tool" data-name="Dossier 2 · Zacken">left(60)
+for i in range(4):
+    forward(40)
+    right(120)
+    forward(40)
+    left(120)</pre>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">5</span><span class="titel">Die Treppe (Zeilen ordnen)</span></div>
+<pre class="tool" data-name="Dossier 2 · Treppe">for i in range(5):
+    left(90)
+    forward(20)
+    right(90)
+    forward(20)</pre>
+  <p class="klein">Die vier Zeilen nach <code>for</code> sind eingerückt.</p>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">6</span><span class="titel">Drei Fehler im Sechseck</span></div>
+  <div class="loesung">
+    <ul>
+      <li>Zeile 2: Doppelpunkt am Ende der <code>for</code>-Zeile fehlt.</li>
+      <li>Zeile 4: <code>left(60)</code> muss eingerückt sein, sonst dreht die Turtle erst nach der Schleife.</li>
+      <li>Zeile 5: Das Anführungszeichen am Ende des Textes fehlt.</li>
+    </ul>
+  </div>
+<pre class="tool" data-name="Dossier 2 · Sechseck">pensize(3)
+for i in range(6):
+    forward(80)
+    left(60)
+print("Sechseck fertig")</pre>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">7</span><span class="titel">Windrad</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>a)</b> Vier Dreiecke, je um 90° gedreht.</p>
+      <p><b>b)</b> 4 · 3 = 12 Linien.</p>
+      <p><b>c)</b> Zeile 1: <code>range(8)</code>, und Zeile 5: <code>left(45)</code>, denn 360 : 8 = 45.</p>
+    </div>
+    <figure class="figur mitte" data-figur="a7" data-achsen data-start data-bereich="-50 50 -50 50" data-zahlen="20" data-mm="5"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">8</span><span class="titel">Meine Rosette</span></div>
+  <p>Keine Musterlösung. Ein Beispiel: 12 Sechsecke, abwechselnd rot und blau. 12 · 30° = 360°, die Rosette schliesst sich also genau.</p>
+<pre class="tool" data-name="Dossier 2 · Rosette">speed(0)
+for k in range(6):
+    color("red")
+    for i in range(6):
+        forward(60)
+        left(60)
+    left(30)
+    color("blue")
+    for i in range(6):
+        forward(60)
+        left(60)
+    left(30)</pre>
+</section>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">9</span><span class="titel">Sterne knacken</span></div>
+  <div class="loesung">
+    <p>Drehung = u · 360 : z</p>
+    <table class="werte">
+      <tr><th>Zacken z</th><th>5</th><th>7</th><th>7</th><th>11</th><th>8</th></tr>
+      <tr><th>Umdrehungen u</th><td>2</td><td>2</td><td>3</td><td>3</td><td>3</td></tr>
+      <tr><th>Drehung in Grad</th><td>144</td><td>102.9</td><td>154.3</td><td>98.2</td><td>135</td></tr>
+    </table>
+    <p>6 Zacken mit 2 Umdrehungen gäbe 720 : 6 = 120°: Das ist ein Dreieck, und nach drei Linien ist die Turtle schon wieder am Start. Sie zeichnet dasselbe Dreieck zweimal. Ein Stern entsteht nur, wenn z und u keinen gemeinsamen Teiler haben (6 und 2 sind beide durch 2 teilbar).</p>
+  </div>
+</section>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">10</span><span class="titel">Selbstkontrolle: Acht Quadrate</span></div>
+<pre class="tool" data-name="Dossier 2 · Acht Quadrate">for k in range(8):
+    for i in range(4):
+        forward(50)
+        left(90)
+    left(45)</pre>
+</section>
+
+<p class="fuss">Turtle · Lösungen zu Dossier 2 «Wiederholen»</p>
+</main>
+
+<script>
+Dossier.figur("a1", function (t) {
+  for (var i = 0; i < 3; i++) { t.forward(60); t.left(90); }
+  t.forward(30);
+  // Variante c) grau
+  t.penup(); t.goto(0, 0); t.setheading(0); t.pendown(); t.color("#9aaba9");
+  for (var k = 0; k < 3; k++) { t.forward(60); t.left(90); t.forward(30); }
+  t.penup(); t.goto(0, 30); t.setheading(270);
+});
+Dossier.figur("a7", function (t) {
+  for (var k = 0; k < 4; k++) { for (var i = 0; i < 3; i++) { t.forward(40); t.left(120); } t.left(90); }
+});
+</script>
+</body>
+</html>

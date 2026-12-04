@@ -1,4 +1,4 @@
-/* dossier.js – Figuren, Karo-Raster und Schreibfelder für die Papier-Dossiers.
+/* dossier.js – Figuren, Karo-Raster und Schreibfelder für die Lösungsseiten der Dossiers.
    Ohne Bibliothek, ohne Build. Eine Figur wird im Dossier so beschrieben:
 
      <figure class="figur" data-figur="haus"></figure>
@@ -22,7 +22,11 @@
      data-turtle-mm="4"                   Grösse des Turtle-Dreiecks
 
    <div class="schreiben" data-zeilen="8"></div>: nummerierte Zeilen mit Einrückungslinien
-   (alle 4 Zeichen), zum Programmieren von Hand. */
+   (alle 4 Zeichen), zum Programmieren von Hand.
+
+   <pre class="tool" data-name="…">…</pre>: Programm mit Link «Im Tool öffnen» (Teilen-Link des
+   Tools, #programm=…; «from turtle import *» kommt davor, wenn es fehlt). Braucht lz-string aus
+   dem Tool, das neben diesem Repo liegt (masta-nksa.github.io/turtle/). */
 (function (global) {
   "use strict";
 
@@ -259,6 +263,7 @@
       zeichne(e, new Turtle());
     });
     Array.prototype.forEach.call(document.querySelectorAll(".schreiben"), schreibfeld);
+    toolLinks();
     // Codeblöcke mit Zeilennummern
     Array.prototype.forEach.call(document.querySelectorAll("pre.nummern"), function (pre) {
       if (pre.getAttribute("data-fertig")) return;
@@ -274,6 +279,33 @@
       pre.setAttribute("data-fertig", "1");
     });
   }
+
+  // Links «Im Tool öffnen» unter Programmen
+  function toolLinks() {
+    var pres = document.querySelectorAll("pre.tool");
+    if (!pres.length) return;
+    // dossier.js liegt in <repo>/dossier/; das Tool im Ordner turtle/ neben dem Repo
+    var basis = new URL("../../turtle/", skript);
+    var s = document.createElement("script");
+    s.src = new URL("vendor/lz-string.min.js", basis).href;
+    s.onload = function () {
+      Array.prototype.forEach.call(pres, function (pre) {
+        var code = pre.textContent.replace(/^\n/, "").replace(/\s+$/, "") + "\n";
+        if (!/^\s*(from|import) turtle/m.test(code)) code = "from turtle import *\n\n" + code;
+        if (/randint|choice|random\(/.test(code) && !/from random import/.test(code)) {
+          code = code.replace("from turtle import *\n", "from turtle import *\nfrom random import *\n");
+        }
+        var inhalt = global.LZString.compressToEncodedURIComponent(JSON.stringify({ n: pre.getAttribute("data-name") || "Lösung", c: code }));
+        var a = document.createElement("a");
+        a.className = "tool-link";
+        a.href = basis.href + "#programm=" + inhalt;
+        a.textContent = "Im Tool öffnen ›";
+        pre.parentNode.insertBefore(a, pre.nextSibling);
+      });
+    };
+    document.head.appendChild(s);
+  }
+  var skript = document.currentScript ? document.currentScript.src : location.href;
 
   global.Dossier = {
     figur: function (id, fn) { figuren[id] = fn; },

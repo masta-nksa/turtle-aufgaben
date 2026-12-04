@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lösungen · Dossier 3 · Eigene Befehle</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../dossier/dossier.css">
+<script src="../../../dossier/dossier.js"></script>
+</head>
+<body>
+<div class="leiste">
+  <a href="index.html">Alle Lösungen</a>
+  <a href="../dossier-3-eigene-befehle.docx">Dossier (Word)</a>
+  <a href="https://masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel&amp;reihe=eigene-befehle">Einheit 3 im Tool</a>
+</div>
+<main class="blatt">
+<div class="eyebrow">Turtle · Lösungen zu Dossier 3</div>
+<h1>Eigene Befehle</h1>
+<p class="untertitel">Zuerst selbst lösen, dann vergleichen. Oft gibt es mehrere richtige Programme: Zeichnet Ihres dasselbe, ist es auch richtig. «Im Tool öffnen» lädt ein Programm ins Tool (es fragt zuerst).</p>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">1</span><span class="titel">Definition und Aufruf</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>a)</b> Definition: Zeilen 1 bis 6 (<code>def dach():</code> und der eingerückte Block). Aufrufe: Zeilen 8, 9 und 10.</p>
+      <p><b>b)</b> Drei Dächer nebeneinander, eine Zickzacklinie. Nach jedem Dach schaut die Turtle wieder nach rechts.</p>
+      <p><b>c)</b> 3-mal, einmal pro Aufruf. Die Definition allein führt nichts aus.</p>
+    </div>
+    <figure class="figur mitte" data-figur="a1" data-start data-ende data-bereich="-10 180 -20 50" data-mm="4.2"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">2</span><span class="titel">Wie oft? Wie viele?</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>a)</b> 6-mal: <code>faecher()</code> wird zweimal aufgerufen, jedes Mal läuft <code>strich()</code> dreimal.</p>
+      <p><b>b)</b> Drei verschiedene Striche: bei 0°, 30° und 60°.</p>
+      <p><b>c)</b> Nach dem ersten Fächer schaut die Turtle nach oben (3 · 30° = 90°). <code>right(90)</code> dreht sie zurück nach rechts, der zweite Fächer zeichnet genau über den ersten.</p>
+    </div>
+    <figure class="figur mitte" data-figur="a2" data-achsen data-start data-bereich="-30 70 -30 70" data-zahlen="20" data-mm="5"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">3</span><span class="titel">Rechtecke mit zwei Parametern</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <ul>
+        <li><code>rechteck(80, 40)</code>: von (0, 0) bis (80, 40)</li>
+        <li><code>rechteck(40, 80)</code>: von (−100, 0) bis (−60, 80)</li>
+        <li><code>rechteck(30, 30)</code>: von (−50, −70) bis (−20, −40)</li>
+      </ul>
+      <p>Die Turtle schaut nach jedem Rechteck wieder nach rechts, darum liegt die Breite immer waagrecht.</p>
+    </div>
+    <figure class="figur mitte" data-figur="a3" data-achsen data-start data-bereich="-110 100 -80 100" data-zahlen="50" data-mm="4"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">4</span><span class="titel">Dreiecke jeder Grösse</span></div>
+<pre class="tool" data-name="Dossier 3 · Dreiecke">def dreieck(seite):
+    for i in range(3):
+        forward(seite)
+        left(120)
+
+dreieck(30)
+dreieck(60)
+dreieck(90)</pre>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">5</span><span class="titel">Blumen zerlegen</span></div>
+  <div class="loesung"><p><b>a)</b> Zwei Parameter: wo der Stiel steht (<code>x</code>) und wie lang er ist (<code>laenge</code>). Die Grösse des Punkts lässt sich aus der Länge berechnen.</p></div>
+<pre class="tool" data-name="Dossier 3 · Blumen">def springe(x, y):
+    penup()
+    goto(x, y)
+    pendown()
+
+def blume(x, laenge):
+    springe(x, 0)
+    left(90)
+    forward(laenge)
+    right(90)
+    dot(laenge / 2)
+
+blume(-100, 60)
+blume(0, 100)
+blume(100, 40)</pre>
+  <p class="klein"><code>right(90)</code> nach dem Stiel ist wichtig: Sonst schaut die Turtle beim nächsten Aufruf nach oben, und <code>left(90)</code> lässt den Stiel nach links wachsen.</p>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">6</span><span class="titel">Vier Fehler</span></div>
+  <div class="loesung">
+    <ul>
+      <li>Zeile 1: <code>quadrat(80)</code> steht vor der Definition. Python kennt den Befehl dort noch nicht (NameError). Der Aufruf gehört nach unten.</li>
+      <li>Zeile 3: Doppelpunkt fehlt: <code>def quadrat(seite):</code></li>
+      <li>Zeile 5: <code>forward(seite)</code> statt <code>forward(50)</code>, sonst sind alle Quadrate gleich gross.</li>
+      <li>Zeile 10: <code>pendown()</code> mit Klammern.</li>
+    </ul>
+  </div>
+<pre class="tool" data-name="Dossier 3 · Vier Fehler">def quadrat(seite):
+    for i in range(4):
+        forward(seite)
+        left(90)
+
+quadrat(80)
+penup()
+forward(100)
+pendown()
+quadrat(40)</pre>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">7</span><span class="titel">Das Kreuz (Zeilen ordnen)</span></div>
+<pre class="tool" data-name="Dossier 3 · Kreuz">def kreuz(laenge):
+    for i in range(4):
+        forward(laenge)
+        back(laenge)
+        left(90)
+
+kreuz(60)
+left(45)
+kreuz(30)</pre>
+  <p class="klein">Reihenfolge der Streifen: 2, 4, 5, 3, 1. <code>for</code> eine Stufe (→), die drei Zeilen darin zwei Stufen (→→).</p>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">8</span><span class="titel">Mein Garten, meine Stadt planen</span></div>
+  <p>Keine Musterlösung. Ein Beispiel: ein Wald aus Bäumen; <code>baum</code> ruft <code>springe</code> und <code>dreieck</code> auf.</p>
+  <table>
+    <tr><th style="width:38%">Befehl mit Parametern</th><th>was er zeichnet, wo die Turtle beginnt und endet</th></tr>
+    <tr><td><code>springe(x, y)</code></td><td>nichts; die Turtle steht danach bei (x, y)</td></tr>
+    <tr><td><code>dreieck(seite)</code></td><td>gleichseitiges Dreieck ab der Turtle; endet am Start, Richtung wie vorher</td></tr>
+    <tr><td><code>baum(x, groesse)</code></td><td>Stamm ab (x, 0) nach oben, darauf eine Krone; endet links unten an der Krone, schaut nach rechts</td></tr>
+  </table>
+<pre class="tool" data-name="Dossier 3 · Wald">def springe(x, y):
+    penup()
+    goto(x, y)
+    pendown()
+
+def dreieck(seite):
+    for i in range(3):
+        forward(seite)
+        left(120)
+
+def baum(x, groesse):
+    springe(x, 0)
+    color("brown")
+    left(90)
+    forward(groesse / 2)
+    right(90)
+    color("green")
+    back(groesse / 2)
+    dreieck(groesse)
+
+pensize(3)
+baum(-150, 80)
+baum(-40, 120)
+baum(80, 60)
+baum(170, 100)</pre>
+</section>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">9</span><span class="titel">Ein Befehl für alle Sterne</span></div>
+  <div class="loesung">
+    <p><b>a)</b> 180 − 180 / 5 = 180 − 36 = 144. Das ist die Drehung des Sterns aus Dossier 2.</p>
+  </div>
+<pre class="tool" data-name="Dossier 3 · Stern">def stern(z, laenge):
+    for i in range(z):
+        forward(laenge)
+        right(180 - 180 / z)
+
+stern(7, 100)</pre>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>c)</b> Bei z = 6 ist die Drehung 150°. Nach 6 Linien hat sich die Turtle um 900° gedreht, das sind 2½ Umdrehungen: Sie schaut in die falsche Richtung, der Weg schliesst sich nicht. Zusammen drehen sich die Linien um z · (180 − 180 / z) = 180 · (z − 1) Grad. Das ist nur dann ein Vielfaches von 360, wenn z − 1 gerade ist, also z ungerade.</p>
+    </div>
+    <figure class="figur mitte" data-figur="a9" data-start data-ende data-bereich="-20 110 -60 50" data-mm="3.5"><figcaption>z = 6</figcaption></figure>
+  </div>
+</section>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">10</span><span class="titel">Selbstkontrolle: Fenster</span></div>
+<pre class="tool" data-name="Dossier 3 · Fenster">def springe(x, y):
+    penup()
+    goto(x, y)
+    pendown()
+
+def quadrat(seite):
+    for i in range(4):
+        forward(seite)
+        left(90)
+
+def fenster(seite):
+    for i in range(4):
+        quadrat(seite / 2)
+        left(90)
+
+springe(-100, 0)
+fenster(80)
+springe(50, 0)
+fenster(40)</pre>
+</section>
+
+<p class="fuss">Turtle · Lösungen zu Dossier 3 «Eigene Befehle»</p>
+</main>
+
+<script>
+Dossier.figur("a1", function (t) {
+  for (var k = 0; k < 3; k++) { t.left(45); t.forward(40); t.right(90); t.forward(40); t.left(45); }
+});
+Dossier.figur("a2", function (t) {
+  function faecher() { for (var i = 0; i < 3; i++) { t.forward(50); t.back(50); t.left(30); } }
+  faecher(); t.right(90); faecher();
+});
+Dossier.figur("a3", function (t) {
+  function rechteck(b, h) { for (var i = 0; i < 2; i++) { t.forward(b); t.left(90); t.forward(h); t.left(90); } }
+  function springe(x, y) { t.penup(); t.goto(x, y); t.pendown(); }
+  rechteck(80, 40); springe(-100, 0); rechteck(40, 80); springe(-50, -70); rechteck(30, 30);
+  t.penup(); t.goto(0, 0);
+});
+Dossier.figur("a9", function (t) { for (var i = 0; i < 6; i++) { t.forward(100); t.right(150); } });
+</script>
+</body>
+</html>
