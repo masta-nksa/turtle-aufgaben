@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier 6 · Interaktion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../dossier/dossier.css">
+<script src="../../dossier/dossier.js"></script>
+</head>
+<body>
+<div class="leiste">
+  <button type="button" onclick="window.print()">Drucken oder als PDF sichern</button>
+  <a href="index.html">Alle Dossiers</a>
+  <a href="https://masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel&amp;reihe=interaktion">Einheit 6 im Tool</a>
+</div>
+<main class="blatt">
+
+<div class="eyebrow">Turtle · Dossier 6 von 6</div>
+<h1>Interaktion</h1>
+<p class="untertitel">Mehrere Turtles, Listen, Tasten und Timer. Zum Bearbeiten auf Papier, ohne oder zusätzlich zum Tool.</p>
+<div class="personalien"><span>Name</span><span>Klasse</span><span>Datum</span></div>
+
+<h2>Lernziele</h2>
+<p class="klein">Schätzen Sie sich am Ende ein: Kreis ausmalen bei «sicher», «fast» oder «noch nicht».</p>
+<table class="lernziele">
+  <tr><th>Ich kann …</th><th class="k">sicher</th><th class="k">fast</th><th class="k">noch nicht</th></tr>
+  <tr><td>mit <code>Turtle()</code> weitere Turtles erzeugen und angeben, welche Turtle eine Zeile bewegt. <span class="afb">AFB I</span></td><td class="k"></td><td class="k"></td><td class="k"></td></tr>
+  <tr><td>Elemente einer Liste über ihren Index angeben und die Länge mit <code>len</code> bestimmen. <span class="afb">AFB I</span></td><td class="k"></td><td class="k"></td><td class="k"></td></tr>
+  <tr><td>ein Programm mit zwei Turtles oder mit einer Liste von Hand ausführen. <span class="afb">AFB II</span></td><td class="k"></td><td class="k"></td><td class="k"></td></tr>
+  <tr><td>für eine Folge von Tastendrücken angeben, welche angemeldeten Befehle wann laufen und was gezeichnet wird. <span class="afb">AFB II</span></td><td class="k"></td><td class="k"></td><td class="k"></td></tr>
+  <tr><td>Fehler beim Anmelden von Tasten und Klicks (Klammern, <code>listen</code>, Parameter, <code>global</code>) markieren und korrigieren. <span class="afb">AFB II</span></td><td class="k"></td><td class="k"></td><td class="k"></td></tr>
+  <tr><td>die Steuerung einer Zeichenmaschine entwerfen und ihre Tastenbelegung begründen. <span class="afb">AFB III</span></td><td class="k"></td><td class="k"></td><td class="k"></td></tr>
+</table>
+
+<h2>Theorie</h2>
+
+<h3>Mehrere Turtles</h3>
+<div class="zwei code-bild">
+  <div>
+    <p>Mit <code>Turtle()</code> entsteht eine neue Turtle. Jede hat ihren eigenen Ort, ihre Richtung, ihre Farbe. Ihre Befehle schreibt man mit einem <b>Punkt</b> hinter ihren Namen.</p>
+<pre class="nummern">anna = Turtle()
+ben = Turtle()
+anna.color("red")
+ben.color("blue")
+ben.left(90)
+anna.forward(100)
+ben.forward(60)
+forward(40)</pre>
+    <p>Zeile 8 hat keinen Namen davor: Sie bewegt die Turtle, mit der jedes Programm beginnt. Hier gibt es also <b>drei</b> Turtles.</p>
+  </div>
+  <figure class="figur mitte" data-figur="t-turtles" data-bereich="-20 120 -20 80" data-mm="4.2">
+    <figcaption>rot: anna, blau: ben, schwarz: die erste Turtle</figcaption>
+  </figure>
+</div>
+
+<h3>Listen</h3>
+<div class="zwei">
+  <div>
+    <p>Eine Liste speichert mehrere Werte in einer Reihenfolge, in eckigen Klammern. Jedes Element hat einen <b>Index</b>, ab <b>0</b> gezählt.</p>
+<pre>farben = ["red", "orange", "gold"]
+print(farben[0])     # red
+print(farben[2])     # gold
+print(len(farben))   # 3
+farben.append("blue")</pre>
+    <p><code>append</code> fügt hinten an: Jetzt hat die Liste 4 Elemente.</p>
+  </div>
+  <div>
+    <p>Eine Liste durchlaufen:</p>
+<pre>farben = ["red", "orange", "gold"]
+pensize(10)
+for farbe in farben:
+    color(farbe)
+    forward(40)</pre>
+    <p>Oder mit dem Index, wenn man ihn braucht:</p>
+<pre>farben = ["red", "orange", "gold"]
+for i in range(len(farben)):
+    print(i, farben[i])</pre>
+  </div>
+</div>
+
+<h3>Tasten: Befehle anmelden</h3>
+<div class="zwei">
+  <div>
+    <p>In einem Spiel soll etwas geschehen, wenn eine Taste gedrückt wird. Dafür schreibt man einen eigenen Befehl und <b>meldet ihn an</b>. Das Programm läuft nach der letzten Zeile weiter und wartet.</p>
+<pre>def vor():
+    forward(20)
+
+def links():
+    left(30)
+
+onkey(vor, "Up")     # ohne ()
+onkey(links, "Left")
+listen()             # Tasten an</pre>
+  </div>
+  <div>
+    <div class="merke"><span class="kasten-titel">Anmelden heisst: noch nicht ausführen</span><code>onkey(vor, "Up")</code> merkt sich nur den Befehl <code>vor</code>. Er läuft erst, wenn die Taste gedrückt wird, und jedes Mal wieder.</div>
+    <p>Tastennamen: <code>"Up"</code>, <code>"Down"</code>, <code>"Left"</code>, <code>"Right"</code>, <code>"space"</code>, <code>"a"</code> … <code>"z"</code>.</p>
+    <p>Klicks: <code>onscreenclick(hin)</code>; der Befehl bekommt die Koordinaten: <code>def hin(x, y):</code>.</p>
+  </div>
+</div>
+
+<h3>Timer: im Takt</h3>
+<div class="zwei">
+  <div>
+<pre>def schritt():
+    forward(5)
+    ontimer(schritt, 50)
+
+schritt()      # anstossen</pre>
+    <p><code>schritt</code> meldet sich selbst für später wieder an (in 50 ms): alle 50 Millisekunden ein Schritt, also 20 Schritte pro Sekunde.</p>
+  </div>
+  <div>
+    <p><b>global:</b> Ein Befehl darf eine Variable von aussen nur ändern, wenn er sie ankündigt:</p>
+<pre>punkte = 0
+
+def treffer(x, y):
+    global punkte
+    punkte = punkte + 1
+    print("Punkte:", punkte)
+
+onscreenclick(treffer)</pre>
+  </div>
+</div>
+
+<div class="stolpern"><span class="kasten-titel">Stolpersteine</span>
+<ul>
+  <li><code>Turtle()</code> schreibt sich mit grossem T; jede neue Turtle startet bei (0, 0) und schaut nach rechts.</li>
+  <li>Der erste Index ist 0: Bei 4 Elementen ist der letzte Index 3; Index 4 gibt «IndexError».</li>
+  <li>Beim Anmelden keine Klammern: <code>onkey(vor, "Up")</code>, nicht <code>onkey(vor(), "Up")</code>.</li>
+  <li>Ohne <code>listen()</code> reagiert das Programm nicht auf Tasten.</li>
+  <li>Befehle für Klicks brauchen zwei Parameter <code>(x, y)</code>, auch wenn man sie nicht braucht.</li>
+</ul>
+</div>
+<p class="klein">Mehr dazu im Tool: Knopf «Doku», Konzepte «Mehrere Turtles (Objekte)», «Listen» und «Tasten, Klicks, Timer (Ereignisse)».</p>
+
+<h2>Übungen</h2>
+<p class="klein">Jede Turtle startet bei (0, 0) und schaut nach rechts; jedes Programm beginnt mit <code>from turtle import *</code> (hier weggelassen). Ein Häuschen ist 10 Schritte. «▶ im Tool prüfbar»: Programm danach im Tool abtippen und starten.</p>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">1</span><span class="titel">Zwei Turtles</span><span class="etikett">Von Hand ausführen</span><span class="etikett tool">Im Tool: «Zwei Turtles»</span></div>
+  <div class="zwei code-bild">
+    <div>
+<pre class="nummern">anna = Turtle()
+ben = Turtle()
+ben.left(90)
+for i in range(3):
+    anna.forward(40)
+    ben.forward(30)
+    anna.left(90)
+    ben.right(90)</pre>
+      <p class="teil"><b>a)</b> Zeichnen Sie die Wege ins Raster und beschriften Sie sie mit «anna» und «ben».</p>
+      <p class="teil"><b>b)</b> Wo stehen die beiden am Ende, und wohin schauen sie?</p>
+      <p>anna: <span class="antwortlinie" style="min-width:60mm"></span></p>
+      <p>ben: <span class="antwortlinie" style="min-width:62mm"></span></p>
+    </div>
+    <figure class="raster mitte" data-achsen data-start data-bereich="-30 70 -30 70" data-zahlen="20" data-mm="6"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">2</span><span class="titel">Wer bewegt sich?</span><span class="etikett">Vorhersagen</span></div>
+  <div class="zwei code-bild">
+    <div>
+<pre class="nummern">anna = Turtle()
+anna.color("red")
+anna.forward(80)
+left(90)
+forward(50)
+anna.left(90)
+anna.forward(30)</pre>
+      <p class="teil"><b>a)</b> Wie viele Turtles gibt es? <span class="antwortlinie" style="min-width:12mm"></span></p>
+      <p class="teil"><b>b)</b> Zeichnen Sie, was gezeichnet wird (rote Linien rot).</p>
+      <p class="teil"><b>c)</b> Was muss man ändern, damit Zeilen 4 und 5 Anna bewegen? <span class="antwortlinie" style="min-width:25mm"></span></p>
+      <p><span class="antwortlinie" style="min-width:95mm"></span></p>
+    </div>
+    <figure class="raster mitte" data-achsen data-start data-bereich="-20 100 -20 70" data-zahlen="20" data-mm="5.5"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">3</span><span class="titel">Mit Listen rechnen</span><span class="etikett">Auswerten</span><span class="etikett tool">Im Tool: «Farben aus einer Liste»</span></div>
+  <p><code>farben = ["red", "orange", "yellow", "green", "blue"]</code>. Was ergibt …</p>
+  <table class="werte">
+    <tr><td><code>farben[0]</code></td><td class="leer"></td><td><code>len(farben)</code></td><td class="leer"></td></tr>
+    <tr><td><code>farben[3]</code></td><td class="leer"></td><td><code>farben[len(farben) - 1]</code></td><td class="leer"></td></tr>
+    <tr><td><code>farben[5]</code></td><td class="leer"></td><td><code>len(farben)</code> nach <code>farben.append("purple")</code></td><td class="leer"></td></tr>
+  </table>
+  <p>Wie heisst der Index von <code>"yellow"</code>? <span class="antwortlinie" style="min-width:12mm"></span></p>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">4</span><span class="titel">Eine Liste zeichnet</span><span class="etikett">Von Hand ausführen</span></div>
+  <div class="zwei code-bild">
+    <div>
+<pre class="nummern">laengen = [60, 20, 40, 20, 20, 40]
+for l in laengen:
+    forward(l)
+    left(90)</pre>
+      <p class="teil"><b>a)</b> Zeichnen Sie den Weg ins Raster.</p>
+      <p class="teil"><b>b)</b> Welchen Wert hat <code>l</code> beim dritten Durchlauf? <span class="antwortlinie" style="min-width:12mm"></span></p>
+      <p class="teil"><b>c)</b> Schreiben Sie die Schleife so um, dass sie mit dem Index <code>i</code> arbeitet.</p>
+      <div class="schreiben" data-zeilen="3"></div>
+    </div>
+    <figure class="raster mitte" data-achsen data-start data-bereich="-30 70 -30 70" data-zahlen="20" data-mm="6"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">5</span><span class="titel">Punkte aus einer Liste</span><span class="etikett">Programm schreiben</span><span class="etikett tool">▶ im Tool prüfbar</span></div>
+  <p>Mit der Liste <code>groessen = [10, 30, 20, 40, 15]</code>: Zeichnen Sie für jede Grösse einen Punkt mit diesem Durchmesser, in einer Reihe nach rechts, je 50 auseinander, ab (−100, 0). Die Turtle zeichnet keine Linien.</p>
+  <div class="zwei code-bild">
+    <div class="schreiben" data-zeilen="7"></div>
+    <figure class="figur mitte" data-figur="a5" data-achsen data-bereich="-125 125 -50 50" data-schritt="25" data-mm="4" data-zahlen="50"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">6</span><span class="titel">Tasten drücken auf Papier</span><span class="etikett">Von Hand ausführen</span><span class="etikett tool">Im Tool: «Mit Tasten steuern»</span></div>
+  <div class="zwei code-bild">
+    <div>
+<pre class="nummern">def vor():
+    forward(30)
+
+def links():
+    left(90)
+
+def stift():
+    if isdown():
+        penup()
+    else:
+        pendown()
+
+onkey(vor, "Up")
+onkey(links, "Left")
+onkey(stift, "space")
+listen()</pre>
+    </div>
+    <div>
+      <p>Nach «Start» drückt jemand diese Tasten:</p>
+      <p><b>↑ ↑ ← ↑ Leertaste ↑ ← Leertaste ↑ ↑</b></p>
+      <p class="teil"><b>a)</b> Zeichnen Sie, was entsteht.</p>
+      <figure class="raster mitte" data-achsen data-start data-bereich="-30 90 -20 90" data-zahlen="30" data-mm="5"></figure>
+      <p class="teil"><b>b)</b> Wie oft läuft <code>vor</code>? <span class="antwortlinie" style="min-width:12mm"></span> Wie oft Zeile 13? <span class="antwortlinie" style="min-width:12mm"></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">7</span><span class="titel">Vier Fehler im Spiel</span><span class="etikett">Fehler finden</span></div>
+  <p>Mit ↑ soll die Turtle vorwärts gehen, und jeder Klick ins Feld soll einen Punkt zählen und den Stand ausgeben. Markieren Sie die vier Fehler und schreiben Sie die korrigierten Zeilen auf.</p>
+  <div class="zwei">
+<pre class="nummern">punkte = 0
+
+def vor():
+    forward(20)
+
+def treffer():
+    punkte = punkte + 1
+    print("Punkte:", punkte)
+
+onkey(vor(), "Up")
+onscreenclick(treffer)</pre>
+    <div class="schreiben text" data-zeilen="7" data-ohne-nummern></div>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">8</span><span class="titel">Im Takt</span><span class="etikett">Vorhersagen</span><span class="etikett tool">Im Tool: «Im Takt»</span></div>
+  <div class="zwei">
+<pre class="nummern">def schritt():
+    forward(10)
+    left(10)
+    ontimer(schritt, 100)
+
+schritt()</pre>
+    <div>
+      <p class="teil"><b>a)</b> Wie viele Schritte macht die Turtle pro Sekunde? <span class="antwortlinie" style="min-width:12mm"></span></p>
+      <p class="teil"><b>b)</b> Nach wie vielen Sekunden ist sie zum ersten Mal wieder am Start? Welche Figur ist dann entstanden? <span class="antwortlinie" style="min-width:30mm"></span></p>
+      <p class="teil"><b>c)</b> Was geschieht, wenn Zeile 4 fehlt? <span class="antwortlinie" style="min-width:45mm"></span></p>
+      <p class="teil"><b>d)</b> Was geschieht, wenn Zeile 6 fehlt? <span class="antwortlinie" style="min-width:45mm"></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">9</span><span class="titel">Meine Zeichenmaschine planen</span><span class="etikett">Werkstatt</span><span class="etikett tool">Im Tool: «Zeichenmaschine»</span></div>
+  <p>Planen Sie eine Zeichenmaschine: Die Turtle wird mit Tasten gesteuert und zeichnet dabei. Weitere Tasten ändern die Farbe, die Dicke oder heben den Stift. Legen Sie die Tasten fest und begründen Sie Ihre Wahl (leicht zu merken? gut zu greifen?).</p>
+  <table>
+    <tr><th style="width:18%">Taste</th><th style="width:30%">Befehl</th><th>Was passiert?</th></tr>
+    <tr><td>↑ <code>"Up"</code></td><td><code>vor()</code></td><td>10 vorwärts</td></tr>
+    <tr><td style="height:8mm"></td><td></td><td></td></tr>
+    <tr><td style="height:8mm"></td><td></td><td></td></tr>
+    <tr><td style="height:8mm"></td><td></td><td></td></tr>
+    <tr><td style="height:8mm"></td><td></td><td></td></tr>
+    <tr><td style="height:8mm"></td><td></td><td></td></tr>
+  </table>
+  <div class="schreiben" data-zeilen="18"></div>
+  <ul class="klein">
+    <li>☐ mindestens fünf Tasten, davon eine, die den Stift hebt und wieder senkt</li>
+    <li>☐ eine Taste wechselt die Farbe; die Farben stehen in einer Liste</li>
+    <li>☐ Sie zeichnen damit im Tool ein kleines Bild</li>
+  </ul>
+</section>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">10</span><span class="titel">Vier Turtles in einer Liste</span><span class="etikett">Knobeln</span><span class="etikett stern">★ Zusatz</span></div>
+  <div class="zwei code-bild">
+<pre class="nummern">alle = []
+for i in range(4):
+    t = Turtle()
+    t.left(90 * i)
+    alle.append(t)
+
+for schritt in range(3):
+    for t in alle:
+        t.forward(40)
+        t.left(90)</pre>
+    <div>
+      <p class="teil"><b>a)</b> Zeichnen Sie, was entsteht.</p>
+      <figure class="raster mitte" data-achsen data-bereich="-50 50 -50 50" data-zahlen="20" data-mm="5.5"></figure>
+      <p class="teil"><b>b)</b> Wie viele Linien sind es? <span class="antwortlinie" style="min-width:12mm"></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">11</span><span class="titel">Selbstkontrolle: Bunte Quadrate</span><span class="etikett">Selbstkontrolle</span><span class="etikett stern">★ Zusatz</span><span class="etikett tool">▶ im Tool prüfbar</span></div>
+  <p>Ohne Hilfe, in höchstens 10 Minuten: Mit <code>seiten = [20, 40, 60, 80]</code> und <code>farben = ["red", "orange", "green", "blue"]</code> zeichnen Sie vier Quadrate, alle ab dem Startpunkt nach links drehend. Das Quadrat mit der Seite <code>seiten[i]</code> hat die Farbe <code>farben[i]</code>.</p>
+  <div class="zwei code-bild">
+    <div class="schreiben" data-zeilen="8"></div>
+    <figure class="figur mitte" data-figur="a11" data-start data-bereich="-10 90 -10 90" data-mm="4"></figure>
+  </div>
+</section>
+
+<p class="fuss">Turtle · Dossier 6 «Interaktion» · Online: masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel · Weiter im Tool mit dem Projekt Snake.</p>
+</main>
+
+<script>
+Dossier.figur("t-turtles", function (t) {
+  t.pensize(2);
+  t.color("red"); t.forward(100);
+  t.penup(); t.goto(0, 0); t.pendown(); t.color("blue"); t.left(90); t.forward(60);
+  t.penup(); t.goto(0, 0); t.setheading(0); t.pendown(); t.color("black"); t.forward(40);
+});
+Dossier.figur("a5", function (t) { t.penup(); [10, 30, 20, 40, 15].forEach(function (g, i) { t.goto(-100 + 50 * i, 0); t.dot(g, "black"); }); });
+Dossier.figur("a11", function (t) {
+  var f = ["red", "orange", "green", "blue"];
+  t.pensize(2);
+  [20, 40, 60, 80].forEach(function (s, i) { t.color(f[i]); for (var k = 0; k < 4; k++) { t.forward(s); t.left(90); } });
+});
+</script>
+</body>
+</html>

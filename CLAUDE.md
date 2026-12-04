@@ -26,6 +26,10 @@ Aufgabenformat steht im README des Tools («Kursmodus», «Aufgabenformat»).
   (`"konzepte": ["schleifen"]`). Eigene Konzepte im Kurs nur als Ergänzung mit neuer id, nie als
   Kopie. Verweise im Text nennen die Titel aus dem Tool (z. B. Konzept «Tasten, Klicks, Timer»).
 - Felder, die das Tool noch nicht kennt, erst im Tool einbauen (`kurs.js` prüft streng).
+- Dossiers (`<kurs>/dossier/`, gemeinsam `dossier/dossier.css` und `dossier.js`): je Einheit
+  Lernziele (Ich-Form, AFB), Theorie, Übungen für Papier; andere Aufgaben als im Tool, aber gleicher
+  Rhythmus und Etiketten «Im Tool: …» mit den Titeln aus `kurs.json`. Keine Lösungen. Ändert sich
+  eine Einheit im Kurs, das Dossier nachführen.
 
 ## Testen
 
@@ -33,3 +37,5 @@ Beide Repos nebeneinander, Server im Ordner darüber, `…/turtle/?kurs=turtle-a
 Testskripte nur im Scratchpad. Prüfen: Kurs lädt ohne Warnung in der Konsole, jede Lösung
 besteht ihr Zielbild, kein Startcode besteht es schon, jede richtige Antwort passt (Bildantwort
 zum Startcode), Fehler- und Ordnen-Startcodes melden einen Fehler.
+Dossiers: mit Playwright als PDF drucken (`file://` genügt), Seiten ansehen (keine halbleeren
+Seiten, nichts abgeschnitten, keine Konsolenfehler, keine «Figur … fehlt»); Theorie-Codeblöcke laufen.

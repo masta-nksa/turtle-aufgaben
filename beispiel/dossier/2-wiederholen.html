@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier 2 · Wiederholen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../dossier/dossier.css">
+<script src="../../dossier/dossier.js"></script>
+</head>
+<body>
+<div class="leiste">
+  <button type="button" onclick="window.print()">Drucken oder als PDF sichern</button>
+  <a href="index.html">Alle Dossiers</a>
+  <a href="https://masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel&amp;reihe=wiederholen">Einheit 2 im Tool</a>
+</div>
+<main class="blatt">
+
+<div class="eyebrow">Turtle · Dossier 2 von 6</div>
+<h1>Wiederholen</h1>
+<p class="untertitel">for-Schleife, Einrückung, Vielecke. Zum Bearbeiten auf Papier, ohne oder zusätzlich zum Tool.</p>
+<div class="personalien"><span>Name</span><span>Klasse</span><span>Datum</span></div>
+
+<h2>Lernziele</h2>
+<p class="klein">Schätzen Sie sich am Ende ein: Kreis ausmalen bei «sicher», «fast» oder «noch nicht».</p>
+<table class="lernziele">
+  <tr><th>Ich kann …</th><th class="k">sicher</th><th class="k">fast</th><th class="k">noch nicht</th></tr>
+  <tr><td>den Aufbau einer for-Schleife (Kopfzeile mit <code>range</code> und Doppelpunkt, eingerückter Block) beschreiben. <span class="afb">AFB I</span></td><td class="k"></td><td class="k"></td><td class="k"></td></tr>
+  <tr><td>eine Schleife von Hand ausführen und angeben, wie oft jede Zeile läuft. <span class="afb">AFB I</span></td><td class="k"></td><td class="k"></td><td class="k"></td></tr>
+  <tr><td>den Drehwinkel für ein regelmässiges Vieleck mit n Ecken berechnen. <span class="afb">AFB II</span></td><td class="k"></td><td class="k"></td><td class="k"></td></tr>
+  <tr><td>ein Programm mit sich wiederholenden Zeilen mit einer Schleife kürzer schreiben. <span class="afb">AFB II</span></td><td class="k"></td><td class="k"></td><td class="k"></td></tr>
+  <tr><td>Fehler bei Doppelpunkt und Einrückung markieren und korrigieren. <span class="afb">AFB II</span></td><td class="k"></td><td class="k"></td><td class="k"></td></tr>
+  <tr><td>mit einer Schleife in einer Schleife ein eigenes Muster entwerfen und erklären, wie es entsteht. <span class="afb">AFB III</span></td><td class="k"></td><td class="k"></td><td class="k"></td></tr>
+</table>
+
+<h2>Theorie</h2>
+
+<h3>Die for-Schleife</h3>
+<div class="zwei code-bild">
+  <div>
+    <p>Eine Schleife wiederholt Befehle. Statt viermal <code>forward(100)</code> und <code>left(90)</code> zu schreiben:</p>
+<pre class="nummern">for i in range(4):
+    forward(100)
+    left(90)
+print("fertig")</pre>
+    <ul>
+      <li><code>range(4)</code> heisst: viermal.</li>
+      <li>Die Kopfzeile endet mit einem <b>Doppelpunkt</b>.</li>
+      <li>Was wiederholt wird, steht <b>eingerückt</b> darunter (4 Leerzeichen oder Tab).</li>
+      <li>Die erste Zeile, die nicht mehr eingerückt ist, läuft erst <b>nach</b> der Schleife.</li>
+    </ul>
+  </div>
+  <figure class="figur mitte" data-figur="t-quadrat" data-start data-bereich="-20 120 -20 120">
+    <figcaption>Zeilen 2 und 3 laufen je 4-mal, Zeile 4 einmal.</figcaption>
+  </figure>
+</div>
+
+<h3>Die Einrückung entscheidet</h3>
+<div class="zwei">
+  <div>
+<pre>for i in range(4):
+    forward(60)
+    left(90)</pre>
+    <figure class="figur mitte" data-figur="t-ein-a" data-start data-bereich="-20 80 -20 80" data-mm="4"><figcaption>Beide Zeilen eingerückt: ein Quadrat</figcaption></figure>
+  </div>
+  <div>
+<pre>for i in range(4):
+    forward(60)
+left(90)</pre>
+    <figure class="figur mitte" data-figur="t-ein-b" data-start data-ende data-bereich="-20 260 -20 80" data-mm="4"><figcaption>Nur <code>forward</code> eingerückt: viermal geradeaus, erst dann eine Drehung</figcaption></figure>
+  </div>
+</div>
+
+<h3>Vielecke</h3>
+<div class="zwei code-bild">
+  <div>
+    <p>Wer ein Vieleck abfährt, dreht sich zusammen <b>einmal ganz herum</b>, also um 360°. Bei n Ecken ist jede Drehung <b>360 : n</b> Grad.</p>
+    <table>
+      <tr><th>Vieleck</th><th>Ecken n</th><th>Drehung</th></tr>
+      <tr><td>Dreieck</td><td>3</td><td>360 : 3 = 120°</td></tr>
+      <tr><td>Quadrat</td><td>4</td><td>360 : 4 = 90°</td></tr>
+      <tr><td>Sechseck</td><td>6</td><td>360 : 6 = 60°</td></tr>
+    </table>
+    <p>Python rechnet selbst: <code>left(360 / 6)</code>.</p>
+<pre>for i in range(6):
+    forward(60)
+    left(360 / 6)</pre>
+  </div>
+  <figure class="figur mitte" data-figur="t-vielecke" data-start data-bereich="-40 100 -10 120" data-mm="4.5">
+    <figcaption>Dreieck, Quadrat und Sechseck mit Seite 60, alle ab dem Start nach links drehend</figcaption>
+  </figure>
+</div>
+
+<h3>Sterne</h3>
+<div class="zwei code-bild">
+  <div>
+    <p>Dreht die Turtle weiter, entsteht ein Stern. Beim fünfzackigen Stern dreht sie sich <b>zweimal</b> ganz herum: 5 · 144° = 720° = 2 · 360°.</p>
+<pre>for i in range(5):
+    forward(150)
+    right(144)</pre>
+    <div class="merke"><span class="kasten-titel">Faustregel</span>Damit eine Figur sich schliesst, ergeben alle Drehungen zusammen eine ganze Zahl von Umdrehungen: 360°, 720°, 1080° …</div>
+  </div>
+  <figure class="figur mitte" data-figur="t-stern" data-start data-bereich="-10 160 -100 60" data-mm="4">
+  </figure>
+</div>
+
+<h3>Schleife in der Schleife</h3>
+<div class="zwei code-bild">
+  <div>
+<pre class="nummern">for k in range(6):
+    for i in range(4):
+        forward(60)
+        left(90)
+    left(60)</pre>
+    <p>Die innere Schleife (Zeilen 2–4) zeichnet ein Quadrat. Die äussere wiederholt das Quadrat 6-mal und dreht dazwischen um 60°. Zeile 3 läuft also 6 · 4 = 24-mal.</p>
+  </div>
+  <figure class="figur mitte" data-figur="t-rosette" data-start data-bereich="-90 90 -90 90" data-mm="3.5">
+  </figure>
+</div>
+
+<div class="stolpern"><span class="kasten-titel">Stolpersteine</span>
+<ul>
+  <li>Der Doppelpunkt am Ende der <code>for</code>-Zeile fehlt schnell.</li>
+  <li>Alles, was wiederholt werden soll, muss gleich weit eingerückt sein.</li>
+  <li>Die Drehung gehört fast immer mit in die Schleife.</li>
+  <li><code>range(4)</code> braucht Klammern; <code>range 4</code> geht nicht.</li>
+</ul>
+</div>
+<p class="klein">Mehr dazu im Tool: Knopf «Doku», Konzept «Schleifen».</p>
+
+<h2>Übungen</h2>
+<p class="klein">Die Turtle startet immer bei (0, 0) und schaut nach rechts; jedes Programm beginnt mit <code>from turtle import *</code> (hier weggelassen). Ein Häuschen ist 10 Schritte. «▶ im Tool prüfbar»: Programm danach im Tool abtippen und starten.</p>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">1</span><span class="titel">Turtle spielen mit Schleife</span><span class="etikett">Von Hand ausführen</span></div>
+  <div class="zwei code-bild">
+    <div>
+<pre class="nummern">for i in range(3):
+    forward(60)
+    left(90)
+forward(30)</pre>
+      <p class="teil"><b>a)</b> Zeichnen Sie den Weg der Turtle ins Raster und die Turtle am Ende als Pfeil.</p>
+      <p class="teil"><b>b)</b> Wie oft läuft Zeile 2? <span class="antwortlinie" style="min-width:12mm"></span> Zeile 4? <span class="antwortlinie" style="min-width:12mm"></span></p>
+      <p class="teil"><b>c)</b> Was ändert sich, wenn Zeile 4 auch eingerückt ist? <span class="antwortlinie" style="min-width:60mm"></span></p>
+      <p><span class="antwortlinie" style="min-width:95mm"></span></p>
+    </div>
+    <figure class="raster mitte" data-start data-bereich="-50 90 -30 90"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">2</span><span class="titel">Fünfeck oder Stern?</span><span class="etikett">Vorhersagen</span><span class="etikett tool">Im Tool: «Sechseck oder Stern?»</span></div>
+  <p>Kreuzen Sie an, was das Programm zeichnet.</p>
+<pre>for i in range(5):
+    forward(80)
+    left(144)</pre>
+  <div class="auswahl vier">
+    <div class="wahl"><span class="buchstabe">A</span><figure class="figur" data-figur="a2-a" data-start data-bereich="-40 110 -80 100" data-mm="2.6"></figure></div>
+    <div class="wahl"><span class="buchstabe">B</span><figure class="figur" data-figur="a2-b" data-start data-bereich="-40 110 -80 100" data-mm="2.6"></figure></div>
+    <div class="wahl"><span class="buchstabe">C</span><figure class="figur" data-figur="a2-c" data-start data-bereich="-40 110 -80 100" data-mm="2.6"></figure></div>
+    <div class="wahl"><span class="buchstabe">D</span><figure class="figur" data-figur="a2-d" data-start data-bereich="-40 110 -80 100" data-mm="2.6"></figure></div>
+  </div>
+  <p>Begründen Sie mit den Drehungen: <span class="antwortlinie" style="min-width:120mm"></span></p>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">3</span><span class="titel">Vielecke berechnen</span><span class="etikett">Rechnen</span><span class="etikett tool">Im Tool: «Drei Vielecke»</span></div>
+  <p>Ergänzen Sie die Tabelle. Die Turtle dreht nach links, die Seite ist immer 50.</p>
+  <table class="werte">
+    <tr><th>Ecken n</th><th>3</th><th>5</th><th>8</th><th>10</th><th></th><th>36</th></tr>
+    <tr><th>Drehung in Grad</th><td class="leer"></td><td class="leer"></td><td class="leer"></td><td class="leer"></td><td>30</td><td class="leer"></td></tr>
+  </table>
+  <p class="teil"><b>a)</b> Schreiben Sie das Programm für das Zehneck.</p>
+  <div class="schreiben" data-zeilen="3"></div>
+  <p class="teil"><b>b)</b> Das 36-Eck sieht fast aus wie ein Kreis. Wie gross ist sein Umfang ungefähr? <span class="antwortlinie" style="min-width:30mm"></span></p>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">4</span><span class="titel">Kürzer mit einer Schleife</span><span class="etikett">Programm schreiben</span><span class="etikett tool">▶ im Tool prüfbar</span></div>
+  <p>Das Programm links zeichnet die Zacken rechts. Schreiben Sie ein Programm mit einer Schleife, das dasselbe zeichnet, in höchstens 6 Zeilen.</p>
+  <div class="drei">
+<pre>left(60)
+forward(40)
+right(120)
+forward(40)
+left(120)
+forward(40)
+right(120)
+forward(40)
+left(120)
+forward(40)
+right(120)
+forward(40)
+left(120)
+forward(40)
+right(120)
+forward(40)
+left(120)</pre>
+    <div class="schreiben" data-zeilen="5"></div>
+    <figure class="figur mitte" data-figur="a4" data-start data-bereich="-10 170 -10 50" data-mm="3"></figure>
+  </div>
+  <p class="klein">Tipp: Suchen Sie das kleinste Stück, das sich wiederholt. Was kommt vor der Schleife, was danach?</p>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">5</span><span class="titel">Die Treppe (Zeilen ordnen)</span><span class="etikett">Ordnen</span><span class="etikett tool">Im Tool: «Die Sonne»</span></div>
+  <div class="zwei code-bild">
+    <div>
+      <p>Die Zeilen zeichnen die Treppe rechts, aber sie sind durcheinander und nicht eingerückt. Nummerieren Sie sie in der richtigen Reihenfolge und zeichnen Sie einen Pfeil → vor jede Zeile, die eingerückt werden muss. (Sie können die Streifen auch ausschneiden und ordnen.)</p>
+      <ul class="streifen">
+        <li><code>right(90)</code></li>
+        <li><code>forward(20)</code></li>
+        <li><code>for i in range(5):</code></li>
+        <li><code>left(90)</code></li>
+        <li><code>forward(20)</code></li>
+      </ul>
+    </div>
+    <figure class="figur mitte" data-figur="a5" data-start data-ende data-bereich="-20 120 -10 110"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">6</span><span class="titel">Drei Fehler im Sechseck</span><span class="etikett">Fehler finden</span><span class="etikett tool">Im Tool: «Eine Zeile zu wenig»</span></div>
+  <p>Das Programm soll ein Sechseck mit Seite 80 zeichnen. Markieren Sie die drei Fehler und schreiben Sie das Programm richtig auf.</p>
+  <div class="zwei">
+<pre class="nummern">pensize(3)
+for i in range(6)
+    forward(80)
+left(60)
+print("Sechseck fertig)</pre>
+    <div class="schreiben" data-zeilen="5"></div>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">7</span><span class="titel">Windrad</span><span class="etikett">Von Hand ausführen</span></div>
+  <div class="zwei code-bild">
+    <div>
+<pre class="nummern">for k in range(4):
+    for i in range(3):
+        forward(40)
+        left(120)
+    left(90)</pre>
+      <p class="teil"><b>a)</b> Zeichnen Sie ins Raster, was das Programm zeichnet.</p>
+      <p class="teil"><b>b)</b> Wie viele Linien zeichnet die Turtle? <span class="antwortlinie" style="min-width:15mm"></span></p>
+      <p class="teil"><b>c)</b> Ändern Sie eine Zahl, sodass 8 Dreiecke gleichmässig rundherum entstehen. Welche Zahl in welcher Zeile, und wie heisst die zweite Änderung, die dafür nötig ist?</p>
+      <p><span class="antwortlinie" style="min-width:95mm"></span></p>
+    </div>
+    <figure class="raster mitte" data-achsen data-start data-bereich="-50 50 -50 50" data-zahlen="20" data-mm="6"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">8</span><span class="titel">Meine Rosette</span><span class="etikett">Werkstatt</span><span class="etikett tool">Im Tool: «Rosette»</span></div>
+  <p>Entwerfen Sie eine Rosette: Ein Vieleck wird mehrmals um den Startpunkt gedreht. Skizzieren Sie zuerst ein Vieleck und die ersten zwei Drehungen, dann schreiben Sie das Programm.</p>
+  <ul class="klein">
+    <li>☐ eine Schleife in einer Schleife</li>
+    <li>☐ mindestens zwei Farben</li>
+    <li>☐ Sie können erklären: Wie viele Vielecke? Um wie viel Grad dazwischen gedreht? Warum gerade so viel?</li>
+  </ul>
+  <div class="zwei">
+    <figure class="raster mitte" data-achsen data-start data-bereich="-120 120 -120 120" data-schritt="10" data-mm="3.3" data-zahlen="50"></figure>
+    <div class="schreiben" data-zeilen="10"></div>
+  </div>
+</section>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">9</span><span class="titel">Sterne knacken</span><span class="etikett">Knobeln</span><span class="etikett stern">★ Zusatz</span><span class="etikett tool">Im Tool: «Stern mit 9 Zacken»</span></div>
+  <p>Ein spitzer Stern mit z Zacken: z Linien, nach jeder dreht die Turtle gleich weit nach rechts und insgesamt u-mal ganz herum. Ergänzen Sie die Tabelle (auf eine Stelle nach dem Komma).</p>
+  <table class="werte">
+    <tr><th>Zacken z</th><th>5</th><th>7</th><th>7</th><th>9</th><th>8</th></tr>
+    <tr><th>Umdrehungen u</th><td>2</td><td>2</td><td>3</td><td>4</td><td>3</td></tr>
+    <tr><th>Drehung in Grad</th><td>144</td><td class="leer"></td><td class="leer"></td><td class="leer"></td><td class="leer"></td></tr>
+  </table>
+  <p>Warum gibt es keinen Stern mit 6 Zacken in einem Zug, bei dem sich die Turtle zweimal herumdreht? Probieren Sie es mit einer Skizze. <span class="antwortlinie" style="min-width:40mm"></span></p>
+  <p><span class="antwortlinie" style="min-width:170mm"></span></p>
+</section>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">10</span><span class="titel">Selbstkontrolle: Acht Quadrate</span><span class="etikett">Selbstkontrolle</span><span class="etikett stern">★ Zusatz</span><span class="etikett tool">▶ im Tool prüfbar</span></div>
+  <p>Ohne Hilfe, in höchstens 10 Minuten: 8 Quadrate mit Seite 50, alle mit einer Ecke im Startpunkt, nach links drehend gezeichnet und gleichmässig rundherum verteilt. Höchstens 5 Zeilen.</p>
+  <div class="zwei code-bild">
+    <div class="schreiben" data-zeilen="6"></div>
+    <figure class="figur mitte" data-figur="a10" data-start data-bereich="-80 80 -80 80" data-mm="3.5"></figure>
+  </div>
+</section>
+
+<p class="fuss">Turtle · Dossier 2 «Wiederholen» · Online: masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel · Weiter mit Dossier 3 «Eigene Befehle».</p>
+</main>
+
+<script>
+function vieleck(t, n, s, rechts) { for (var i = 0; i < n; i++) { t.forward(s); if (rechts) t.right(360 / n); else t.left(360 / n); } }
+Dossier.figur("t-quadrat", function (t) { vieleck(t, 4, 100); });
+Dossier.figur("t-ein-a", function (t) { vieleck(t, 4, 60); });
+Dossier.figur("t-ein-b", function (t) { for (var i = 0; i < 4; i++) t.forward(60); t.left(90); });
+Dossier.figur("t-vielecke", function (t) {
+  t.color("#a3411f"); vieleck(t, 3, 60); t.color("#0f6b63"); vieleck(t, 4, 60); t.color("black"); vieleck(t, 6, 60);
+});
+Dossier.figur("t-stern", function (t) { for (var i = 0; i < 5; i++) { t.forward(150); t.right(144); } });
+Dossier.figur("t-rosette", function (t) { for (var k = 0; k < 6; k++) { vieleck(t, 4, 60); t.left(60); } });
+Dossier.figur("a2-a", function (t) { vieleck(t, 5, 80); });
+Dossier.figur("a2-b", function (t) { for (var i = 0; i < 5; i++) { t.forward(80); t.left(144); } });
+Dossier.figur("a2-c", function (t) { for (var i = 0; i < 5; i++) { t.forward(80); t.right(144); } });
+Dossier.figur("a2-d", function (t) { for (var i = 0; i < 5; i++) { t.forward(80); t.left(120); } });
+Dossier.figur("a4", function (t) {
+  t.left(60);
+  for (var i = 0; i < 4; i++) { t.forward(40); t.right(120); t.forward(40); t.left(120); }
+});
+Dossier.figur("a5", function (t) { for (var i = 0; i < 5; i++) { t.left(90); t.forward(20); t.right(90); t.forward(20); } });
+Dossier.figur("a10", function (t) { for (var k = 0; k < 8; k++) { vieleck(t, 4, 50); t.left(45); } });
+</script>
+</body>
+</html>
