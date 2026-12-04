@@ -368,13 +368,13 @@
     },
     {
      "id": "gesicht",
-     "titel": "Gesicht",
+     "titel": "Smiley",
      "kontrolle": true,
      "zusatz": true,
      "konzepte": [
       "befehle"
      ],
-     "text": "Zeichnen Sie ein Gesicht: einen Kreis mit Radius 100 und Mitte (0, 0), zwei Augen als Punkte mit Durchmesser 20 bei (−35, 30) und (35, 30) und einen Mund als Strecke von (−40, −40) bis (40, −40).",
+     "text": "Zeichnen Sie einen Smiley: einen Kreis mit Radius 100 und Mitte (0, 0), zwei Augen als Punkte mit Durchmesser 20 bei (−35, 30) und (35, 30) und einen lachenden Mund: einen Halbkreis von (−40, −40) nach unten bis (40, −40). `circle(40, 180)` zeichnet einen Halbkreis; in welche Richtung er geht, hängt davon ab, wohin die Turtle schaut.",
      "ziel": {
       "elemente": [
        {
@@ -415,6 +415,14 @@
         "art": "linienzug",
         "punkte": [
          [-40, -40],
+         [-37.6, -53.7],
+         [-30.6, -65.7],
+         [-20, -74.6],
+         [-6.9, -79.4],
+         [6.9, -79.4],
+         [20, -74.6],
+         [30.6, -65.7],
+         [37.6, -53.7],
          [40, -40]
         ]
        },
