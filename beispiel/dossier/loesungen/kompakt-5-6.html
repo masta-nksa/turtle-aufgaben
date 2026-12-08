@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lösungen · Kompakt-Dossier 3 · Entscheiden und Zufall · Interaktion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../dossier/dossier.css">
+<script src="../../../dossier/dossier.js"></script>
+</head>
+<body>
+<div class="leiste">
+  <a href="index.html">Alle Lösungen</a>
+  <a href="../kompakt-5-6-entscheiden-interaktion.docx">Dossier (Word)</a>
+  <a href="https://masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel&amp;reihe=entscheiden">Einheit 5 im Tool</a>
+  <a href="https://masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel&amp;reihe=interaktion">Einheit 6 im Tool</a>
+</div>
+<main class="blatt">
+<div class="eyebrow">Turtle · Lösungen zu Kompakt-Dossier 3 (Einheiten 5 und 6)</div>
+<h1>Entscheiden und Zufall · Interaktion</h1>
+<p class="untertitel">Zuerst selbst lösen, dann vergleichen. Oft gibt es mehrere richtige Programme: Zeichnet Ihres dasselbe, ist es auch richtig. «Im Tool öffnen» lädt ein Programm ins Tool (es fragt zuerst).</p>
+
+<h2>Teil A · Entscheiden und Zufall</h2>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">1</span><span class="titel">Auswerten</span></div>
+  <div class="loesung">
+    <p><b>a)</b></p>
+    <table class="werte">
+      <tr><td><code>x &gt; 20</code></td><td>w</td><td><code>x % 7 == 2</code></td><td>w</td><td><code>x &gt; 0 and y &gt; 0</code></td><td>f</td></tr>
+      <tr><td><code>y &gt;= 0</code></td><td>f</td><td><code>x + y &lt; 10</code></td><td>f</td><td><code>x &gt; 0 or y &gt; 0</code></td><td>w</td></tr>
+    </table>
+    <p class="klein">30 % 7 = 2, denn 30 = 4 · 7 + 2. x + y = 10, und 10 &lt; 10 ist falsch.</p>
+    <p><b>b)</b> <code>100 % 7</code> = 2 und <code>100 // 7</code> = 14, denn 100 = 14 · 7 + 2.</p>
+    <p><b>c)</b> <code>randint(1, 3)</code>: 1, 2 oder 3 (beide Grenzen gehören dazu). <code>randrange(0, 50, 10)</code>: 0, 10, 20, 30 oder 40 (wie bei <code>range</code> ohne 50). <code>choice([5, 10])</code>: 5 oder 10.</p>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">2</span><span class="titel">Turtle spielen mit if</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>a)</b> Der Weg: (0, 0) → (0, 20) → (20, 20) → (20, 0) → (40, 0) → (40, −20) → (20, −20) → (20, −40) → (0, −40) → (0, −20) → (−20, −20). Die Linien gehören zu i = 0, 1, 2, … 9.</p>
+      <p><b>b)</b> Bei i = 0, 3, 6 und 9.</p>
+      <p><b>c)</b> Bei (−20, −20).</p>
+    </div>
+    <figure class="figur mitte" data-figur="a2" data-achsen data-start data-ende data-bereich="-40 60 -60 40" data-zahlen="20" data-mm="5"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">3</span><span class="titel">Die passende Bedingung</span></div>
+  <div class="loesung">
+    <table>
+      <tr><th style="width:52%">Muster</th><th>Bedingung</th></tr>
+      <tr><td><figure class="figur" data-figur="a3-a" data-ohne-raster data-bereich="-10 230 -10 10" data-mm="2.9"></figure></td><td><code>i % 2 == 1</code></td></tr>
+      <tr><td><figure class="figur" data-figur="a3-b" data-ohne-raster data-bereich="-10 230 -10 10" data-mm="2.9"></figure></td><td><code>i % 3 == 2</code></td></tr>
+      <tr><td><figure class="figur" data-figur="a3-c" data-ohne-raster data-bereich="-10 230 -10 10" data-mm="2.9"></figure></td><td><code>i == 5 or i == 6</code></td></tr>
+      <tr><td><figure class="figur" data-figur="a3-d" data-ohne-raster data-bereich="-10 230 -10 10" data-mm="2.9"></figure></td><td><code>i &gt; 0 and i &lt; 11</code></td></tr>
+    </table>
+    <p class="klein">Andere richtige Bedingungen gibt es auch, z. B. <code>i != 0 and i != 11</code> für das letzte Muster.</p>
+  </div>
+<pre class="tool" data-name="Kompakt 3 · Passende Bedingung">penup()
+for i in range(12):
+    if i % 3 == 2:
+        dot(14, "red")
+    else:
+        dot(14, "lightgray")
+    forward(20)</pre>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">4</span><span class="titel">Drei Fehler</span></div>
+  <div class="loesung">
+    <ul>
+      <li>Zeile 3: Vergleichen mit <code>==</code>, nicht <code>=</code>: <code>if i % 3 == 0:</code></li>
+      <li>Zeile 5: <code>elif</code> braucht eine Bedingung: <code>elif i % 3 == 1:</code></li>
+      <li>Zeile 7: <code>else</code> hat keine Bedingung, aber einen Doppelpunkt: <code>else:</code></li>
+    </ul>
+  </div>
+<pre class="tool" data-name="Kompakt 3 · Drei Fehler">penup()
+for i in range(12):
+    if i % 3 == 0:
+        dot(20, "red")
+    elif i % 3 == 1:
+        dot(10, "blue")
+    else:
+        dot(10, "green")
+    forward(30)</pre>
+</section>
+
+<h2>Teil B · Interaktion</h2>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">5</span><span class="titel">Eine Liste zeichnet</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>a)</b> (0, 0) → (60, 0) → (60, 20) → (20, 20) → (20, 0) → (40, 0) → (40, 40)</p>
+      <p><b>b)</b> 40.</p>
+      <p><b>c)</b></p>
+    </div>
+    <figure class="figur mitte" data-figur="a5" data-achsen data-start data-ende data-bereich="-30 70 -30 70" data-zahlen="20" data-mm="5"></figure>
+  </div>
+<pre class="tool" data-name="Kompakt 3 · Eine Liste zeichnet">laengen = [60, 20, 40, 20, 20, 40]
+for i in range(len(laengen)):
+    forward(laengen[i])
+    left(90)</pre>
+  <p class="klein"><code>range(6)</code> geht auch, aber <code>len(laengen)</code> stimmt noch, wenn die Liste länger wird.</p>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">6</span><span class="titel">Tasten drücken auf Papier</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>a)</b> ↑ ↑ zeichnen von (0, 0) bis (60, 0). ← dreht nach oben, ↑ zeichnet bis (60, 30). Die Leertaste hebt den Stift: ↑ geht ohne Spur bis (60, 60). ← dreht nach links, die Leertaste senkt den Stift, ↑ ↑ zeichnen bis (0, 60).</p>
+      <p><b>b)</b> <code>vor</code> läuft 6-mal, einmal pro ↑. Zeile 13 läuft nur einmal, beim Start: Sie meldet den Befehl für die Taste an, sie ruft ihn nicht auf.</p>
+    </div>
+    <figure class="figur mitte" data-figur="a6" data-achsen data-start data-ende data-bereich="-30 90 -20 90" data-zahlen="30" data-mm="5"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">7</span><span class="titel">Im Takt</span></div>
+  <div class="loesung">
+    <p><b>a)</b> 10 Schritte pro Sekunde (alle 100 Millisekunden einer).</p>
+    <p><b>b)</b> Nach 36 Schritten hat sie sich um 360° gedreht, also nach 3,6 Sekunden. Entstanden ist ein 36-Eck, fast ein Kreis.</p>
+    <p><b>c)</b> Die Turtle macht nur einen Schritt: <code>schritt</code> meldet sich nicht wieder an.</p>
+    <p><b>d)</b> Nichts: <code>schritt</code> ist nur definiert, niemand ruft ihn ein erstes Mal auf.</p>
+  </div>
+</section>
+
+<h2>★ Zusatz</h2>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">8</span><span class="titel">Möglich oder unmöglich?</span></div>
+  <div class="loesung">
+    <p><b>A</b> und <b>D</b> sind möglich.</p>
+    <ul>
+      <li>B ist unmöglich: Ein Punkt liegt unter der x-Achse (y = −40), aber y ist immer zwischen 0 und 100.</li>
+      <li>C ist unmöglich: Es sind sechs Punkte, die Schleife zeichnet nur fünf.</li>
+      <li>D sieht seltsam aus, ist aber möglich: Zweimal derselbe Punkt (0, 0) ist sehr unwahrscheinlich, aber nicht ausgeschlossen. Auch die Ränder −100, 0 und 100 können vorkommen.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">9</span><span class="titel">Vier Turtles in einer Liste</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>a)</b> Die vier Turtles schauen nach rechts, oben, links und unten. Jede zeichnet drei Seiten eines Quadrats mit Seite 40, nach links drehend. Zusammen entsteht ein Fenster: ein grosses Quadrat mit einem Kreuz darin.</p>
+      <p><b>b)</b> 4 · 3 = 12 Linien. Keine liegt doppelt.</p>
+    </div>
+    <figure class="figur mitte" data-figur="a9" data-achsen data-bereich="-50 50 -50 50" data-zahlen="20" data-mm="5"></figure>
+  </div>
+</section>
+
+<p class="fuss">Turtle · Lösungen zu Kompakt-Dossier 3 «Entscheiden und Zufall · Interaktion»</p>
+</main>
+
+<script>
+Dossier.figur("a2", function (t) {
+  for (var i = 0; i < 10; i++) {
+    if (i % 3 === 0) t.left(90); else t.right(90);
+    var x = t.xcor(), y = t.ycor();
+    t.forward(20);
+    t.penup(); var h = t.h; t.goto((x + t.xcor()) / 2 + 3, (y + t.ycor()) / 2 + 3);
+    t.write(String(i), 8); t.goto(x, y); t.setheading(h); t.forward(20); t.pendown();
+  }
+});
+function muster(t, rot) { t.penup(); for (var i = 0; i < 12; i++) { t.dot(14, rot(i) ? "red" : "lightgray"); t.forward(20); } }
+Dossier.figur("a3-a", function (t) { muster(t, function (i) { return i % 2 === 1; }); });
+Dossier.figur("a3-b", function (t) { muster(t, function (i) { return i % 3 === 2; }); });
+Dossier.figur("a3-c", function (t) { muster(t, function (i) { return i === 5 || i === 6; }); });
+Dossier.figur("a3-d", function (t) { muster(t, function (i) { return i > 0 && i < 11; }); });
+Dossier.figur("a5", function (t) { [60, 20, 40, 20, 20, 40].forEach(function (l) { t.forward(l); t.left(90); }); });
+Dossier.figur("a6", function (t) {
+  t.forward(60); t.left(90); t.forward(30); t.penup(); t.forward(30); t.left(90); t.pendown(); t.forward(60);
+});
+Dossier.figur("a9", function (t) {
+  for (var r = 0; r < 4; r++) {
+    t.penup(); t.goto(0, 0); t.setheading(90 * r); t.pendown();
+    for (var k = 0; k < 3; k++) { t.forward(40); t.left(90); }
+  }
+  t.penup(); t.goto(0, 0);
+});
+</script>
+</body>
+</html>

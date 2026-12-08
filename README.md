@@ -9,7 +9,7 @@ es aus, als wären die Aufgaben im Tool eingebaut.
 
 | Ordner | Kurs | Link für die Klasse |
 | --- | --- | --- |
-| `beispiel/` | Programmieren mit der Turtle: 6 Einheiten und Projekt Snake (10–12 Doppelstunden); dazu 6 Dossiers für Papier (Word) mit Lösungen online (`beispiel/dossier/`) | <https://masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel> |
+| `beispiel/` | Programmieren mit der Turtle: 6 Einheiten und Projekt Snake (10–12 Doppelstunden); dazu 6 Dossiers für Papier (Word) und 3 Kompakt-Dossiers für je zwei Einheiten, mit Lösungen online (`beispiel/dossier/`) | <https://masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel> |
 
 Ein Link auf eine bestimmte Aufgabe: `…?kurs=turtle-aufgaben/beispiel&aufgabe=achteck`
 (in der Aufgabe: «Link zum Teilen kopieren»).
@@ -65,11 +65,22 @@ Computer bearbeiten oder zusätzlich zu den Aufgaben im Tool.
   Dort stehen Antworten, Bilder und Programme; «Im Tool öffnen» lädt ein Programm über den
   Teilen-Link ins Tool (das Tool fragt zuerst, gestartet wird nichts).
 
+**Kompakt-Dossiers**: Zusätzlich gibt es drei kürzere Dossiers für je zwei Einheiten (1+2, 3+4, 5+6),
+je in einer Lektion (etwa 40 Minuten) zu bearbeiten. Aufbau: höchstens vier Lernziele (eine
+Viertelseite), «Das Wichtigste» auf einer Seite, dann sechs bis sieben Übungen mit Minutenangabe
+(zusammen etwa 35 Minuten), gegliedert in Teil A und Teil B nach Einheit, und zwei ★ Zusätze. Die
+Übungen sind eine Auswahl aus den sechs Dossiers (gleiche Programme, gleiche Lösungen). Lösungen wie
+oben über QR-Code, Seiten `loesungen/kompakt-1-2.html` usw.
+
 ```
 beispiel/dossier/index.html                     Übersicht mit Downloads
 beispiel/dossier/dossier-1-zeichnen.docx …       die sechs Dossiers (Word)
   dossier-6-interaktion.docx
+beispiel/dossier/kompakt-1-2-zeichnen-wiederholen.docx …   drei Kompakt-Dossiers (Word)
+  kompakt-5-6-entscheiden-interaktion.docx
 beispiel/dossier/loesungen/1.html … 6.html      Lösungen (Ziel der QR-Codes)
+beispiel/dossier/loesungen/kompakt-1-2.html,    Lösungen der Kompakt-Dossiers
+  kompakt-3-4.html, kompakt-5-6.html
 dossier/dossier.css, dossier/dossier.js          Layout und Figuren der Lösungsseiten, für alle Kurse
 ```
 

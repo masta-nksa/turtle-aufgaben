@@ -31,7 +31,11 @@ Aufgabenformat steht im README des Tools («Kursmodus», «Aufgabenformat»).
   Lernziele (Ich-Form, AFB), Theorie, Übungen für Papier; andere Aufgaben als im Tool, aber gleicher
   Rhythmus und Etiketten «Im Tool: …» mit den Titeln aus `kurs.json`. Ändert sich eine Einheit im
   Kurs, das Dossier nachführen.
-- Lösungen nur zu Dossier-Übungen, in `<kurs>/dossier/loesungen/<n>.html` (Ziel der QR-Codes,
+- Kompakt-Dossiers (`<kurs>/dossier/kompakt-<a>-<b>-….docx`): je zwei Einheiten in einer Lektion
+  (40 Min.); höchstens vier Lernziele (¼ Seite), «Das Wichtigste» auf einer Seite, Übungen mit
+  Minuten (Pflicht ≈ 35 Min.) als Auswahl aus den Einheiten-Dossiers, ★ Zusatz. Ändert sich eine
+  übernommene Übung, beide Dossiers und beide Lösungsseiten nachführen.
+- Lösungen nur zu Dossier-Übungen, in `<kurs>/dossier/loesungen/<n>.html` bzw. `kompakt-<a>-<b>.html` (Ziel der QR-Codes,
   Namen nie ändern; gemeinsam `dossier/dossier.css` und `dossier.js`), nie zu Aufgaben im Tool.
   Gleicht eine Dossier-Übung einer Aufgabe im Tool, sie so abändern, dass die Lösung nichts verrät.
 

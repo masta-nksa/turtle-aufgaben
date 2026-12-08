@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lösungen · Kompakt-Dossier 1 · Zeichnen · Wiederholen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../dossier/dossier.css">
+<script src="../../../dossier/dossier.js"></script>
+</head>
+<body>
+<div class="leiste">
+  <a href="index.html">Alle Lösungen</a>
+  <a href="../kompakt-1-2-zeichnen-wiederholen.docx">Dossier (Word)</a>
+  <a href="https://masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel&amp;reihe=zeichnen">Einheit 1 im Tool</a>
+  <a href="https://masta-nksa.github.io/turtle/?kurs=turtle-aufgaben/beispiel&amp;reihe=wiederholen">Einheit 2 im Tool</a>
+</div>
+<main class="blatt">
+<div class="eyebrow">Turtle · Lösungen zu Kompakt-Dossier 1 (Einheiten 1 und 2)</div>
+<h1>Zeichnen · Wiederholen</h1>
+<p class="untertitel">Zuerst selbst lösen, dann vergleichen. Oft gibt es mehrere richtige Programme: Zeichnet Ihres dasselbe, ist es auch richtig. «Im Tool öffnen» lädt ein Programm ins Tool (es fragt zuerst).</p>
+
+<h2>Teil A · Zeichnen</h2>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">1</span><span class="titel">Turtle spielen</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung"><p>Die Turtle steht am Ende bei (90, −40) und schaut nach links.</p></div>
+    <figure class="figur mitte" data-figur="a1" data-start data-ende data-bereich="-20 160 -70 70"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">2</span><span class="titel">Punkte im Koordinatensystem</span></div>
+  <div class="zwei">
+    <div class="loesung">
+      <p><b>a)</b> A (75, 50) · B (−100, 75) · C (−50, −75) · D (100, −100)</p>
+      <p><b>b)</b> siehe Bild (rot)</p>
+      <p><b>c)</b> Ein gleichschenkliges Dreieck: Die Spitze (−25, 100) liegt genau über der Mitte der Grundlinie.</p>
+    </div>
+    <figure class="figur mitte" data-figur="a2" data-achsen data-bereich="-125 125 -125 125" data-schritt="25" data-mm="5"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">3</span><span class="titel">Fünf Fehler</span></div>
+  <div class="loesung">
+    <ul>
+      <li>Zeile 3: <code>dot(30, "red")</code>: Farben in Anführungszeichen</li>
+      <li>Zeile 4: <code>forward(100)</code>: kleines f</li>
+      <li>Zeile 5: <code>left(90)</code>: Klammern</li>
+      <li>Zeile 6: <code>penup()</code>: Klammern auch ohne Wert</li>
+      <li>Zeile 7: <code>goto(100, 50)</code>: Komma zwischen den Werten</li>
+    </ul>
+  </div>
+<pre class="tool" data-name="Kompakt 1 · Fünf Fehler">from turtle import *
+
+dot(30, "red")
+forward(100)
+left(90)
+penup()
+goto(100, 50)
+pendown()
+color("blue")
+circle(50)</pre>
+</section>
+
+<h2>Teil B · Wiederholen</h2>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">4</span><span class="titel">Turtle spielen mit Schleife</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>a)</b> Drei Seiten eines Quadrats, dann 30 nach unten. Am Ende steht die Turtle bei (0, 30) und schaut nach unten.</p>
+      <p><b>b)</b> Zeile 2 läuft 3-mal, Zeile 4 einmal (nach der Schleife).</p>
+      <p><b>c)</b> Dann läuft auch <code>forward(30)</code> dreimal, jedes Mal direkt nach der Drehung. Die Turtle zeichnet einen anderen Weg (im Bild grau).</p>
+    </div>
+    <figure class="figur mitte" data-figur="a4" data-start data-ende data-bereich="-50 90 -30 100"></figure>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">5</span><span class="titel">Fünfeck oder Stern?</span></div>
+  <div class="loesung">
+    <p><b>B</b>, ein Stern. 5 · 144° = 720°: Die Turtle dreht sich zweimal ganz herum, darum entsteht ein Stern und kein Fünfeck (das bräuchte 5 · 72° = 360°). Sie dreht nach links, der Stern liegt also oberhalb der ersten Linie.</p>
+  </div>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">6</span><span class="titel">Vielecke berechnen</span></div>
+  <div class="loesung">
+    <table class="werte">
+      <tr><th>Ecken n</th><th>3</th><th>5</th><th>8</th><th>10</th><th>12</th><th>36</th></tr>
+      <tr><th>Drehung in Grad</th><td>120</td><td>72</td><td>45</td><td>36</td><td>30</td><td>10</td></tr>
+    </table>
+  </div>
+<pre class="tool" data-name="Kompakt 1 · Zehneck">for i in range(10):
+    forward(50)
+    left(36)</pre>
+</section>
+
+<section class="aufgabe">
+  <div class="aufgabe-kopf"><span class="nr">7</span><span class="titel">Die Treppe</span></div>
+<pre class="tool" data-name="Kompakt 1 · Treppe">for i in range(5):
+    left(90)
+    forward(20)
+    right(90)
+    forward(20)</pre>
+  <p class="klein">Reihenfolge der Streifen: 3, 4, 2, 1, 5 (die beiden <code>forward(20)</code> sind austauschbar). Die vier Zeilen nach <code>for</code> sind eingerückt.</p>
+</section>
+
+<h2>★ Zusatz</h2>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">8</span><span class="titel">Windrad</span></div>
+  <div class="zwei code-bild">
+    <div class="loesung">
+      <p><b>a)</b> Vier Dreiecke, je um 90° gedreht.</p>
+      <p><b>b)</b> 4 · 3 = 12 Linien.</p>
+      <p><b>c)</b> Zeile 1: <code>range(8)</code>, und Zeile 5: <code>left(45)</code>, denn 360 : 8 = 45.</p>
+    </div>
+    <figure class="figur mitte" data-figur="a8" data-achsen data-start data-bereich="-50 50 -50 50" data-zahlen="20" data-mm="5"></figure>
+  </div>
+</section>
+
+<section class="aufgabe zusatz">
+  <div class="aufgabe-kopf"><span class="nr">9</span><span class="titel">Selbstkontrolle: Acht Quadrate</span></div>
+<pre class="tool" data-name="Kompakt 1 · Acht Quadrate">for k in range(8):
+    for i in range(4):
+        forward(50)
+        left(90)
+    left(45)</pre>
+</section>
+
+<p class="fuss">Turtle · Lösungen zu Kompakt-Dossier 1 «Zeichnen · Wiederholen»</p>
+</main>
+
+<script>
+Dossier.figur("a1", function (t) {
+  t.forward(60); t.left(90); t.forward(40); t.right(90); t.forward(60); t.right(90); t.forward(80); t.right(90); t.forward(30);
+});
+Dossier.figur("a2", function (t) {
+  t.penup();
+  [["A", 75, 50], ["B", -100, 75], ["C", -50, -75], ["D", 100, -100]].forEach(function (p) {
+    t.goto(p[1], p[2]); t.dot(8, "#0f6b63"); t.goto(p[1] + 5, p[2] + 5); t.write(p[0], 10);
+  });
+  t.goto(-100, -50); t.pendown(); t.color("#a3411f"); t.pensize(3); t.goto(-25, 100); t.goto(50, -50); t.goto(-100, -50);
+});
+Dossier.figur("a4", function (t) {
+  for (var i = 0; i < 3; i++) { t.forward(60); t.left(90); }
+  t.forward(30);
+  // Variante c) grau
+  t.penup(); t.goto(0, 0); t.setheading(0); t.pendown(); t.color("#9aaba9");
+  for (var k = 0; k < 3; k++) { t.forward(60); t.left(90); t.forward(30); }
+  t.penup(); t.goto(0, 30); t.setheading(270);
+});
+Dossier.figur("a8", function (t) {
+  for (var k = 0; k < 4; k++) { for (var i = 0; i < 3; i++) { t.forward(40); t.left(120); } t.left(90); }
+});
+</script>
+</body>
+</html>
