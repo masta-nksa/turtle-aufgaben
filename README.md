@@ -147,6 +147,12 @@ Aufruf: `https://masta-nksa.github.io/turtle/?kurs=kollegin/turtle-kurse/3b`.
 Settings → Pages → Source: «Deploy from a branch», Branch `main`, Ordner `/ (root)`.
 Die leere Datei `.nojekyll` im Root muss bestehen bleiben.
 
+## Besucherstatistik
+
+[GoatCounter](https://www.goatcounter.com/) zählt die Aufrufe, ohne Cookies und ohne gespeicherte IP-Adressen (Zeile im `<head>` jeder Dossier-Seite, auch in neue Seiten übernehmen).
+Auswertung: <https://nksa.goatcounter.com> (Anmeldung nötig), dort nach `/turtle-aufgaben/` filtern. Lokale Vorschauen werden
+nicht gezählt. Das eigene Gerät nimmt man aus, indem man eine Seite einmal mit `#toggle-goatcounter` am Ende der Adresse aufruft.
+
 ## Herkunft
 
 Aufgaben und Konzepttexte stützen sich auf das bisherige Unterrichtsmaterial der Lehrperson
